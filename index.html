@@ -1,153 +1,745 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>QAKit v1.0.0 — Privacy Policy</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6f9;color:#12161c;line-height:1.7;font-size:14px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
 
-.hero{background:linear-gradient(135deg,#0f141d 0%,#0a4d37 100%);color:#fff;padding:36px 32px}
-.hero-inner{max-width:820px;margin:0 auto}
-.hero h1{font-size:26px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.hero-badge{background:#00e5a0;color:#0f141d;border-radius:7px;padding:4px 11px;font-size:13px;font-weight:800;letter-spacing:.02em}
-.hero-sub{font-size:14px;opacity:.85}
-.hero-meta{font-size:11px;opacity:.55;margin-top:6px}
-
-.content{max-width:820px;margin:0 auto;padding:32px 24px 60px}
-
-h2{font-size:18px;font-weight:800;color:#0a6e51;margin:30px 0 8px;display:flex;align-items:center;gap:9px;border-bottom:2px solid #d1fae5;padding-bottom:6px}
-.h2-icon{font-size:18px}
-h3{font-size:14px;font-weight:700;color:#12161c;margin:18px 0 6px}
-p{font-size:13.5px;color:#374151;margin-bottom:10px}
-ul,ol{padding-left:22px;margin-bottom:12px}
-li{font-size:13.5px;color:#374151;margin-bottom:5px}
-strong{color:#0a4d37;font-weight:700}
-
-.tldr{background:#f0fdf4;border:1.5px solid #0a6e51;border-radius:10px;padding:16px 20px;margin:20px 0}
-.tldr h3{color:#065f46;margin-top:0;margin-bottom:6px;font-size:15px}
-.tldr p{font-size:13.5px;margin-bottom:0;color:#065f46;line-height:1.65}
-
-.tip{background:#eff6ff;border-left:4px solid #3b82f6;padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:13px;color:#1e40af}
-
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
-th{background:#f0f4f8;text-align:left;padding:9px 13px;border:1px solid #d1d9e0;font-weight:700;color:#374151}
-td{padding:9px 13px;border:1px solid #d1d9e0;vertical-align:top;color:#374151}
-tr:nth-child(even) td{background:#fafbfc}
-
-.footer{margin-top:44px;padding:20px 0;border-top:2px solid #d1d9e0;text-align:center;font-size:12px;color:#9ca3af}
-.footer a{color:#0a6e51;font-weight:600}
-
-code{background:#f0f4f8;border-radius:3px;padding:2px 6px;font-family:monospace;font-size:12px;color:#0a4d37}
-</style>
+  <title>QAKit — All-in-one browser toolkit for QA engineers &amp; developers</title>
+  <meta name="description" content="Inspect elements, capture full-page screenshots, mock network requests, monitor analytics, run page audits, and manage cookies &amp; storage — all in one fast, privacy-first browser extension.">
+  <meta property="og:title" content="QAKit — Browser Toolkit for QA Engineers &amp; Developers">
+  <meta property="og:description" content="25+ everyday QA &amp; dev tools inside a single fast popup and full-tab Workspace. Zero telemetry. Chrome &amp; Firefox.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://premnepak.github.io/qakitextension/">
+  <meta property="og:image" content="https://premnepak.github.io/qakitextension/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon48.png">
+  <link rel="apple-touch-icon" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<div class="hero">
-  <div class="hero-inner">
-    <h1><span class="hero-badge">QK</span> Privacy Policy</h1>
-    <div class="hero-sub">QAKit Browser Extension</div>
-    <div class="hero-meta">Version 1.0.0 · Last updated: April 2026</div>
-  </div>
-</div>
+  <!-- ═══ Header ═══ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="#top" aria-label="QAKit Home">
+        <img src="assets/icon48.png" alt="" width="30" height="30">
+        <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+        <span class="version-pill">v2.1.1</span>
+      </a>
 
-<div class="content">
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
 
-  <div class="tldr">
-    <h3>🔒 Privacy summary</h3>
-    <p><strong>QAKit does not collect, transmit, or sell any personal data.</strong> All data the extension reads (cookies, localStorage, page content, analytics events, screenshots) stays on your device, in your browser. Nothing is sent to any external server, including ours. The extension has no analytics, no telemetry, no remote logging, and no user accounts.</p>
-  </div>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#shortcuts">Shortcuts</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li class="nav-cta-item">
+            <a href="https://github.com/premnepak/qakit/releases" target="_blank" rel="noopener">Download v2.1.1</a>
+          </li>
+        </ul>
+      </nav>
 
-  <h2><span class="h2-icon">📋</span> Overview</h2>
-  <p>QAKit is a developer / QA toolkit that runs entirely inside your browser. It provides on-demand inspection, capture, and debugging features for web pages you choose to test. This privacy policy explains exactly what data the extension accesses, how it is used, and where it is stored.</p>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-download-btn" href="#install">Download</a>
+      </div>
+    </div>
+  </header>
 
-  <h2><span class="h2-icon">📊</span> Data accessed by the extension</h2>
-  <p>QAKit needs read access to the page you have actively open in order to provide its features. Specifically, it may read the following:</p>
+  <main id="main">
+    <!-- ═══ Hero ═══ -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>QAKit v2.1.1 &middot; Now with Workspace &amp; 10 Network Rules</span>
+          </div>
 
-  <table>
-    <tr><th>Feature</th><th>Data accessed</th><th>Why</th></tr>
-    <tr><td>Element Inspector / Spacing</td><td>DOM elements, computed CSS, test attributes</td><td>To display element info on hover</td></tr>
-    <tr><td>Page Audit</td><td>Page HTML, links, images, CSS, performance metrics</td><td>To run quality checks (broken links, a11y, perf)</td></tr>
-    <tr><td>Analytics</td><td><code>dataLayer</code>, <code>gtag</code>, Adobe, Tealium, Segment events</td><td>To display analytics events fired by the page</td></tr>
-    <tr><td>Network Mock</td><td>Outgoing HTTP requests on the active tab</td><td>To match request URLs against your mock rules</td></tr>
-    <tr><td>Headers Modifier</td><td>HTTP request and response headers</td><td>To inject / modify headers per your rules</td></tr>
-    <tr><td>Cookie Manager</td><td>Cookies for the current domain</td><td>To list, edit, and delete cookies</td></tr>
-    <tr><td>Local Storage</td><td><code>localStorage</code> keys for the current origin</td><td>To browse, edit, delete keys</td></tr>
-    <tr><td>Console Errors</td><td>JavaScript errors from page scripts</td><td>To display errors in the QAKit console panel</td></tr>
-    <tr><td>Screenshots</td><td>Visible page area or full-page rendered content</td><td>To produce the screenshot you requested</td></tr>
-    <tr><td>Geolocation Override</td><td>None (only writes a custom location)</td><td>To override the geolocation API for testing</td></tr>
-    <tr><td>Page Metadata</td><td>HTML <code>&lt;meta&gt;</code>, Open Graph, JSON-LD tags</td><td>To extract and display SEO metadata</td></tr>
-  </table>
+          <h1>
+            Stop juggling six extensions.<br>
+            <span class="text-gradient">Test faster with QAKit.</span>
+          </h1>
 
-  <h2><span class="h2-icon">💾</span> Where the data is stored</h2>
-  <p>All data accessed or generated by QAKit is stored <strong>only on your device</strong>, using one of the following local browser mechanisms:</p>
-  <ul>
-    <li><strong><code>chrome.storage.local</code></strong> — your QAKit settings, mock rules, header rules, environment markers, page audit history, and analytics search filters.</li>
-    <li><strong>In-memory (page session)</strong> — captured analytics events, console errors, screenshot data while editing.</li>
-    <li><strong>Your operating system clipboard</strong> — only when you explicitly copy a screenshot or text via QAKit.</li>
-    <li><strong>Your downloads folder</strong> — only when you explicitly save a screenshot or export data as a file.</li>
-  </ul>
-  <p><strong>QAKit never transmits any of this data to remote servers, ours or anyone else's.</strong></p>
+          <p class="hero-lead">
+            The all-in-one browser toolkit for QA engineers and web developers. Inspect elements, capture annotated screenshots, mock API responses, monitor live analytics, audit pages, and manage cookies &amp; storage — all inside one fast popup or full-tab Workspace.
+          </p>
 
-  <h2><span class="h2-icon">🌐</span> Network requests made by the extension</h2>
-  <p>QAKit's only outbound network requests, made on your behalf, are:</p>
-  <ul>
-    <li><strong>HEAD requests to URLs on the page you audit</strong> — when you run Page Audit, QAKit sends a HEAD request to each link on the page to check whether it returns a successful HTTP status (broken-link detection). These requests go directly from your browser to the destination URLs; QAKit does not relay them.</li>
-    <li><strong>That's it.</strong> No other outbound traffic. No telemetry. No analytics ping-back. No update check beyond what the Chrome Web Store itself does for all extensions.</li>
-  </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Get QAKit v2.1.1
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/premnepak/qakit" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.66.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              View on GitHub
+            </a>
+          </div>
 
-  <h2><span class="h2-icon">🔐</span> Permissions explained</h2>
-  <p>QAKit requests the following Chrome permissions. Each is used solely for the corresponding feature:</p>
+          <div class="hero-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Chrome &amp; Firefox
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Zero telemetry
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Manifest V3
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Free &amp; no account
+            </span>
+          </div>
+        </div>
 
-  <table>
-    <tr><th>Permission</th><th>Used for</th></tr>
-    <tr><td><code>activeTab</code></td><td>Reading content of the currently active tab when you open the popup</td></tr>
-    <tr><td><code>scripting</code></td><td>Injecting inspection / capture scripts into the active tab</td></tr>
-    <tr><td><code>storage</code></td><td>Saving your settings and rules to <code>chrome.storage.local</code></td></tr>
-    <tr><td><code>tabs</code></td><td>Identifying the active tab and capturing its visible area for screenshots</td></tr>
-    <tr><td><code>cookies</code></td><td>Listing / editing / deleting cookies via Cookie Manager</td></tr>
-    <tr><td><code>debugger</code></td><td>Element / spacing inspection requires DevTools-level access for some metrics</td></tr>
-    <tr><td><code>declarativeNetRequest</code> / <code>declarativeNetRequestWithHostAccess</code></td><td>Implementing Network Mock and Headers Modifier rules</td></tr>
-    <tr><td><code>windows</code></td><td>Opening JSON Viewer / Text Compare / Help in new browser tabs</td></tr>
-    <tr><td><code>contextMenus</code></td><td>Adding QAKit shortcuts to the right-click menu</td></tr>
-    <tr><td><code>&lt;all_urls&gt;</code> host permission</td><td>So the above features work on whichever site you are testing — you control which sites in Settings → Allowed Domains</td></tr>
-  </table>
+        <!-- Interactive Product Preview -->
+        <div class="preview-shell" aria-label="Interactive QAKit preview">
+          <div class="preview-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-url">app.example.com/checkout &mdash; QAKit active</div>
+          </div>
 
-  <h2><span class="h2-icon">🧒</span> Children's privacy</h2>
-  <p>QAKit is a developer/QA tool not directed at children under 13. We do not knowingly collect any data — from anyone, of any age.</p>
+          <div class="preview-tabs" role="tablist" aria-label="Preview modes">
+            <button class="preview-tab" type="button" role="tab" id="ptab-launcher" aria-controls="ppanel-launcher" aria-selected="true">Launcher</button>
+            <button class="preview-tab" type="button" role="tab" id="ptab-inspect" aria-controls="ppanel-inspect" aria-selected="false" tabindex="-1">Inspector</button>
+            <button class="preview-tab" type="button" role="tab" id="ptab-rules" aria-controls="ppanel-rules" aria-selected="false" tabindex="-1">Net Rules</button>
+            <button class="preview-tab" type="button" role="tab" id="ptab-analytics" aria-controls="ppanel-analytics" aria-selected="false" tabindex="-1">Analytics</button>
+          </div>
 
-  <h2><span class="h2-icon">🚫</span> What QAKit does NOT do</h2>
-  <ul>
-    <li>❌ Does not transmit any browsing or page data to remote servers</li>
-    <li>❌ Does not include any analytics, telemetry, or usage tracking</li>
-    <li>❌ Does not use cookies, fingerprinting, or any other tracking technology</li>
-    <li>❌ Does not require user accounts, sign-in, or registration</li>
-    <li>❌ Does not sell or share any data with third parties — there is no data to share</li>
-    <li>❌ Does not include advertising or sponsored content</li>
-    <li>❌ Does not modify pages without your explicit action (no auto-injection of changes)</li>
-  </ul>
+          <div class="preview-body">
+            <!-- Tab 1: Launcher -->
+            <div class="preview-panel active" id="ppanel-launcher" role="tabpanel" aria-labelledby="ptab-launcher">
+              <div class="mock-popup-header">
+                <span class="mock-brand">
+                  <img src="assets/icon48.png" alt="" width="20" height="20">
+                  <span><span class="logo-qa">QA</span>Kit</span>
+                </span>
+                <span class="mock-ws-chip">Workspace &#8599;</span>
+              </div>
 
-  <h2><span class="h2-icon">🗑</span> Removing your data</h2>
-  <p>To remove all data QAKit has stored, you can:</p>
-  <ol>
-    <li>Open QAKit Settings and click <strong>↺ Reset to Defaults</strong> to clear all settings, rules, and history</li>
-    <li>Or remove the extension from <code>chrome://extensions/</code> — Chrome automatically clears all extension storage on uninstall</li>
-  </ol>
+              <div>
+                <div class="mock-section-label">Quick Tools</div>
+                <div class="mock-grid-4">
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <span class="mock-tile-name">Inspect</span>
+                    <span class="mock-tile-hint">Ctrl+Shift+Q</span>
+                  </div>
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+                    <span class="mock-tile-name">Spacing</span>
+                    <span class="mock-tile-hint">Ctrl+Shift+Y</span>
+                  </div>
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    <span class="mock-tile-name">Viewports</span>
+                    <span class="mock-tile-hint">preview</span>
+                  </div>
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span class="mock-tile-name">Page Audit</span>
+                    <span class="mock-tile-hint">a11y &middot; perf</span>
+                  </div>
+                </div>
+              </div>
 
-  <h2><span class="h2-icon">📜</span> Changes to this policy</h2>
-  <p>If this policy changes, the updated version will be included with the next QAKit release. The version date at the top of this document indicates when it was last revised. Substantive changes will be noted in the QAKit release notes / changelog.</p>
+              <div>
+                <div class="mock-section-label">Capture &amp; Data</div>
+                <div class="mock-grid-4">
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="mock-tile-name">Analytics</span>
+                    <span class="mock-tile-hint">9 platforms</span>
+                  </div>
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <span class="mock-tile-name">Annotate</span>
+                    <span class="mock-tile-hint">draw</span>
+                  </div>
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/></svg>
+                    <span class="mock-tile-name">Region</span>
+                    <span class="mock-tile-hint">Ctrl+Shift+Z</span>
+                  </div>
+                  <div class="mock-tile">
+                    <svg class="mock-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>
+                    <span class="mock-tile-name">Full Page</span>
+                    <span class="mock-tile-hint">Ctrl+Shift+F</span>
+                  </div>
+                </div>
+              </div>
 
-  <h2><span class="h2-icon">📧</span> Contact</h2>
-  <p>Questions, concerns, or privacy-related feedback? Email <a href="mailto:qakit.extension@gmail.com" style="color:#0a6e51;font-weight:600">qakit.extension@gmail.com</a></p>
+              <div>
+                <div class="mock-section-label">Session &amp; Utilities</div>
+                <div class="mock-grid-4">
+                  <div class="mock-tile">
+                    <span class="mock-tile-name">Cookies</span>
+                    <span class="mock-tile-hint">manage</span>
+                  </div>
+                  <div class="mock-tile">
+                    <span class="mock-tile-name">Storage</span>
+                    <span class="mock-tile-hint">LS &middot; SS</span>
+                  </div>
+                  <div class="mock-tile">
+                    <span class="mock-tile-name">JSON Viewer</span>
+                    <span class="mock-tile-hint">tree &middot; diff</span>
+                  </div>
+                  <div class="mock-tile">
+                    <span class="mock-tile-name">Text Diff</span>
+                    <span class="mock-tile-hint">compare</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-  <div class="footer">
-    <p><strong>QAKit v1.0.0</strong> · Privacy-respecting QA &amp; developer toolkit<br>
-    Questions? <a href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a></p>
-  </div>
+            <!-- Tab 2: Inspector -->
+            <div class="preview-panel" id="ppanel-inspect" role="tabpanel" aria-labelledby="ptab-inspect" hidden>
+              <div class="inspector-stage">
+                <div class="inspector-el-box">
+                  <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#00e5a0"></span>
+                  Complete Checkout &rarr;
+                </div>
+                <div class="inspector-tooltip">
+                  <div><span class="k">tag:</span> <span class="v-info">&lt;button.btn-checkout&gt;</span></div>
+                  <div><span class="k">data-testid:</span> <span class="v-accent">"checkout-submit-btn"</span></div>
+                  <div><span class="k">role:</span> <span class="v-amber">button</span> &middot; <span class="k">accessible:</span> yes</div>
+                  <div><span class="k">size:</span> 214 &times; 44px &middot; <span class="k">padding:</span> 10px 18px</div>
+                  <div><span class="k">selector:</span> [data-testid="checkout-submit-btn"]</div>
+                  <div><span class="k">font:</span> 14px / 600 &middot; <span class="k">contrast:</span> 7.4:1 (AAA)</div>
+                </div>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);padding-inline:0.25rem;">
+                Hover any element to read test IDs, selectors, XPath, box model, typography, and ARIA roles. Press <kbd>Esc</kbd> to exit cleanly.
+              </div>
+            </div>
 
-</div>
+            <!-- Tab 3: Net Rules -->
+            <div class="preview-panel" id="ppanel-rules" role="tabpanel" aria-labelledby="ptab-rules" hidden>
+              <div class="rule-list">
+                <div class="rule-row">
+                  <div class="rule-info">
+                    <div class="rule-title"><span class="rule-badge rb-mock">API Mock</span> Mock checkout error 503</div>
+                    <div class="rule-pattern">POST /api/v2/checkout &rarr; {"error":"timeout"}</div>
+                  </div>
+                  <div class="rule-switch" aria-hidden="true"></div>
+                </div>
+                <div class="rule-row">
+                  <div class="rule-info">
+                    <div class="rule-title"><span class="rule-badge rb-hdr">Headers</span> Inject staging bearer token</div>
+                    <div class="rule-pattern">*.example.com &middot; Authorization: Bearer &bull;&bull;&bull;</div>
+                  </div>
+                  <div class="rule-switch" aria-hidden="true"></div>
+                </div>
+                <div class="rule-row">
+                  <div class="rule-info">
+                    <div class="rule-title"><span class="rule-badge rb-blk">Block</span> Suppress third-party banner</div>
+                    <div class="rule-pattern">*://cdn.vendor-widget.com/*</div>
+                  </div>
+                  <div class="rule-switch off" aria-hidden="true"></div>
+                </div>
+                <div class="rule-row">
+                  <div class="rule-info">
+                    <div class="rule-title"><span class="rule-badge rb-dly">Delay</span> Simulate slow 3G search API</div>
+                    <div class="rule-pattern">GET /api/search?* &middot; +1500ms latency</div>
+                  </div>
+                  <div class="rule-switch" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
 
+            <!-- Tab 4: Analytics -->
+            <div class="preview-panel" id="ppanel-analytics" role="tabpanel" aria-labelledby="ptab-analytics" hidden>
+              <div class="event-list">
+                <div class="event-row">
+                  <div class="event-head">
+                    <span class="event-vendor">GTM dataLayer</span>
+                    <span class="event-time">21:04:12.418</span>
+                  </div>
+                  <div class="event-payload">{"event":"begin_checkout","value":149.00,"currency":"USD"}</div>
+                </div>
+                <div class="event-row">
+                  <div class="event-head">
+                    <span class="event-vendor ga4">GA4</span>
+                    <span class="event-time">21:04:12.429</span>
+                  </div>
+                  <div class="event-payload">en=begin_checkout &amp;ep.checkout_step=2 &amp;cu=USD</div>
+                </div>
+                <div class="event-row">
+                  <div class="event-head">
+                    <span class="event-vendor adobe">Adobe DataLayer</span>
+                    <span class="event-time">21:04:12.501</span>
+                  </div>
+                  <div class="event-payload">{"event":"cmp:show","page":{"env":"staging"}}</div>
+                </div>
+                <div class="event-row">
+                  <div class="event-head">
+                    <span class="event-vendor meta">Meta Pixel</span>
+                    <span class="event-time">21:04:12.587</span>
+                  </div>
+                  <div class="event-payload">InitiateCheckout &middot; num_items=2 &middot; value=149</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Stats Strip ═══ -->
+    <section class="stats-strip" aria-label="QAKit at a glance">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">25+</div>
+          <div class="stat-label">Built-in QA &amp; dev tools</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">10</div>
+          <div class="stat-label">Network rule types</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">9</div>
+          <div class="stat-label">Analytics platforms tracked</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">0</div>
+          <div class="stat-label">Telemetry &amp; trackers</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Features Bento Grid ═══ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Everything in one toolkit</span>
+          <h2>Built for the way QAs &amp; developers actually test</h2>
+          <p>Launch quick actions from the popup or open QAKit Workspace in a dedicated tab for deep debugging sessions.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-emerald" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <h3>Inspect &amp; Measure</h3>
+            <p>Reveal <code>data-testid</code> attributes, CSS selectors, XPath, box-model margins and padding, typography, contrast, and pixel distances without opening DevTools.</p>
+            <div class="chip-list">
+              <span class="chip">Element Inspector</span>
+              <span class="chip">Spacing Guides</span>
+              <span class="chip">Pixel Ruler</span>
+              <span class="chip">Viewports</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-indigo" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3>Capture &amp; Annotate</h3>
+            <p>Take region, element, or auto-stitched full-page screenshots — copied straight to your clipboard with a one-click Save as PNG toast. Draw arrows, shapes, and text right on the page.</p>
+            <div class="chip-list">
+              <span class="chip">Region</span>
+              <span class="chip">Element</span>
+              <span class="chip">Full Page</span>
+              <span class="chip">Markup / Draw</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-amber" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Page Audit &amp; Grading</h3>
+            <p>Run a comprehensive scan for Performance, Security, and Accessibility. Catch broken links, broken images, missing alt text, console errors, spelling issues, and missing security headers with saved history.</p>
+            <div class="chip-list">
+              <span class="chip">A11y &amp; Perf</span>
+              <span class="chip">Broken Links</span>
+              <span class="chip">Spell Check</span>
+              <span class="chip">Audit History</span>
+            </div>
+          </article>
+
+          <!-- Card 4 (Wide) -->
+          <article class="feature-card bento-span-2 reveal">
+            <div class="feature-icon tone-info" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </div>
+            <h3>10 Network Rules &amp; Request Mocking</h3>
+            <p>Test edge cases, API failures, feature flags, and staging overrides without touching backend code. Powered by Chrome&rsquo;s native <code>declarativeNetRequest</code> engine with full Workspace management and bulk toggle support.</p>
+            <div class="chip-list">
+              <span class="chip">API Response Mock</span>
+              <span class="chip">Request Body</span>
+              <span class="chip">Modify Headers</span>
+              <span class="chip">Redirect URL</span>
+              <span class="chip">Block Request</span>
+              <span class="chip">Replace String / Regex</span>
+              <span class="chip">Query Params</span>
+              <span class="chip">User-Agent Spoof</span>
+              <span class="chip">Delay / Throttle</span>
+              <span class="chip">Insert Scripts (JS/CSS)</span>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-emerald" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Live Analytics Feed</h3>
+            <p>Watch tracking beacons fire in real time as you click through flows — verify event names, payloads, and firing order across every major tag platform.</p>
+            <div class="chip-list">
+              <span class="chip">GTM</span>
+              <span class="chip">GA4</span>
+              <span class="chip">Adobe</span>
+              <span class="chip">DataLayer</span>
+              <span class="chip">Tealium</span>
+              <span class="chip">Meta Pixel</span>
+              <span class="chip">Segment</span>
+              <span class="chip">Floodlight</span>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-rose" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Session &amp; Environment</h3>
+            <p>Edit domain cookies, browse local &amp; session storage, review captured console errors with smart noise filtering, and pin an Environment Marker badge so you never confuse staging with prod.</p>
+            <div class="chip-list">
+              <span class="chip">Cookie Manager</span>
+              <span class="chip">Local &amp; Session Storage</span>
+              <span class="chip">Console Errors</span>
+              <span class="chip">Env Marker</span>
+            </div>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-indigo" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Utilities &amp; Standalone Tools</h3>
+            <p>Everything else QAs reach for daily: decode JWTs, convert Base64/URL strings and timestamps, override geolocation, scan page metadata, or launch full-tab JSON Viewer and Text Compare tools.</p>
+            <div class="chip-list">
+              <span class="chip">JWT Decoder</span>
+              <span class="chip">Base64 / URL</span>
+              <span class="chip">Time &amp; TZ</span>
+              <span class="chip">Geolocation</span>
+              <span class="chip">Metadata</span>
+              <span class="chip">JSON Viewer</span>
+              <span class="chip">Text Compare</span>
+            </div>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-emerald" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+            </div>
+            <h3>QAKit Workspace</h3>
+            <p>Need more room than a popup? Pop QAKit out into a full browser tab with a collapsible sidebar, light &amp; dark themes, and generous space for network rules, audits, and event inspection.</p>
+            <div class="chip-list">
+              <span class="chip">Full-Tab View</span>
+              <span class="chip">Collapsible Sidebar</span>
+              <span class="chip">Light &amp; Dark Mode</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Keyboard Shortcuts ═══ -->
+    <section class="section section-alt" id="shortcuts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built for speed</span>
+          <h2>Trigger core tools without lifting your hands</h2>
+          <p>All shortcuts work out of the box and can be customized anytime in your browser&rsquo;s extension shortcuts settings.</p>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-card reveal">
+            <div>
+              <div class="sc-name">Element Inspector</div>
+              <div class="sc-desc">Toggle hover inspector</div>
+            </div>
+            <kbd>Ctrl+Shift+Q</kbd>
+          </div>
+          <div class="shortcut-card reveal">
+            <div>
+              <div class="sc-name">Spacing Inspector</div>
+              <div class="sc-desc">Show margins &amp; padding</div>
+            </div>
+            <kbd>Ctrl+Shift+Y</kbd>
+          </div>
+          <div class="shortcut-card reveal">
+            <div>
+              <div class="sc-name">Region Screenshot</div>
+              <div class="sc-desc">Select &amp; copy region</div>
+            </div>
+            <kbd>Ctrl+Shift+Z</kbd>
+          </div>
+          <div class="shortcut-card reveal">
+            <div>
+              <div class="sc-name">Full Page Capture</div>
+              <div class="sc-desc">Auto-scroll &amp; stitch</div>
+            </div>
+            <kbd>Ctrl+Shift+F</kbd>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Privacy First ═══ -->
+    <section class="section" id="privacy">
+      <div class="container privacy-grid">
+        <div class="privacy-copy">
+          <span class="section-eyebrow">Privacy by design</span>
+          <h2>Your test data never leaves your browser.</h2>
+          <p>
+            QAKit is built for engineers testing internal dashboards, staging environments, and sensitive customer flows. We don&rsquo;t run analytics servers, we don&rsquo;t collect crash reports, and we don&rsquo;t require an account.
+          </p>
+          <div class="privacy-note">
+            <strong>Full transparency:</strong> QAKit&rsquo;s own code is bundled locally. The only outbound requests are link checks during Page Audit (to URLs on the page you audit) and any custom JavaScript/CSS URLs you explicitly configure inside the <em>Insert Scripts</em> rule.
+          </div>
+          <a class="btn btn-secondary" href="privacypolicy.html">
+            Read the Privacy Policy &rarr;
+          </a>
+        </div>
+
+        <div class="privacy-cards">
+          <div class="privacy-card reveal">
+            <div class="privacy-card-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+            </div>
+            <h3>No data collection</h3>
+            <p>Zero usage telemetry, zero tracking beacons, zero hidden pings.</p>
+          </div>
+          <div class="privacy-card reveal">
+            <div class="privacy-card-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>No accounts required</h3>
+            <p>Install and start testing immediately — no sign-up or cloud sync.</p>
+          </div>
+          <div class="privacy-card reveal">
+            <div class="privacy-card-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>100% local storage</h3>
+            <p>Rules, audit history, and preferences stay inside your browser.</p>
+          </div>
+          <div class="privacy-card reveal">
+            <div class="privacy-card-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Inspectable code</h3>
+            <p>Built in vanilla HTML, CSS, and JavaScript — open on GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Install ═══ -->
+    <section class="section section-alt" id="install">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Quick install</span>
+          <h2>Up and running in 60 seconds</h2>
+          <p>Download the latest QAKit v2.1.1 package from GitHub Releases and load it directly into Chrome or Firefox.</p>
+        </div>
+
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="Browser installation instructions">
+            <button class="install-tab" type="button" role="tab" id="itab-chrome" aria-controls="ipanel-chrome" aria-selected="true">Chrome / Chromium</button>
+            <button class="install-tab" type="button" role="tab" id="itab-firefox" aria-controls="ipanel-firefox" aria-selected="false" tabindex="-1">Firefox</button>
+          </div>
+
+          <div class="install-panel active" id="ipanel-chrome" role="tabpanel" aria-labelledby="itab-chrome">
+            <ol class="step-list">
+              <li><span>Download <code>qakit-v2.1.1.zip</code> from the <a href="https://github.com/premnepak/qakit/releases" target="_blank" rel="noopener">GitHub Releases</a> page and extract it to a permanent folder.</span></li>
+              <li><span>Open <code>chrome://extensions/</code> in Chrome, Edge, Brave, or Arc.</span></li>
+              <li><span>Enable <strong>Developer mode</strong> using the toggle in the top-right corner.</span></li>
+              <li><span>Click <strong>Load unpacked</strong> and select the extracted QAKit folder.</span></li>
+              <li><span>Pin the <strong>QAKit</strong> icon to your toolbar and press <kbd>Ctrl+Shift+Q</kbd> to test the Element Inspector.</span></li>
+            </ol>
+            <div class="install-actions">
+              <a class="btn btn-primary" href="https://github.com/premnepak/qakit/raw/main/releases/qakit-v2.1.1.zip" target="_blank" rel="noopener">Download Chrome zip (v2.1.1)</a>
+              <a class="btn btn-ghost" href="https://github.com/premnepak/qakit/releases" target="_blank" rel="noopener">All Releases</a>
+              <span class="store-note">Chrome Web Store listing coming soon (pending review).</span>
+            </div>
+          </div>
+
+          <div class="install-panel" id="ipanel-firefox" role="tabpanel" aria-labelledby="itab-firefox" hidden>
+            <ol class="step-list">
+              <li><span>Download <code>qakit-firefox-v2.1.1.zip</code> from the <a href="https://github.com/premnepak/qakit/releases" target="_blank" rel="noopener">GitHub Releases</a> page and extract it.</span></li>
+              <li><span>Open <code>about:debugging#/runtime/this-firefox</code> in Firefox.</span></li>
+              <li><span>Click <strong>Load Temporary Add-on&hellip;</strong></span></li>
+              <li><span>Select <code>manifest.json</code> inside the extracted Firefox folder.</span></li>
+              <li><span>Open QAKit from the toolbar and pin it for quick access during your test session.</span></li>
+            </ol>
+            <div class="install-actions">
+              <a class="btn btn-primary" href="https://github.com/premnepak/qakit/raw/main/releases/qakit-firefox-v2.1.1.zip" target="_blank" rel="noopener">Download Firefox zip (v2.1.1)</a>
+              <a class="btn btn-ghost" href="https://github.com/premnepak/qakit/releases" target="_blank" rel="noopener">All Releases</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              Is QAKit available on the Chrome Web Store?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>The Chrome Web Store listing is currently pending review. In the meantime, you can install the exact same packaged build (<code>qakit-v2.1.1.zip</code>) in developer mode in under a minute.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              When should I use the Popup vs. QAKit Workspace?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Use the popup for fast one-click actions — inspecting an element, grabbing a screenshot, or checking cookies. Open <strong>Workspace</strong> in a dedicated tab when you want more room for managing network rules, inspecting live analytics payloads, or reviewing detailed Page Audit reports.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Why does QAKit request broad browser permissions?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Permissions like <code>declarativeNetRequest</code>, <code>cookies</code>, <code>scripting</code>, and <code>&lt;all_urls&gt;</code> are required so QAKit can inspect elements, mock network requests, capture screenshots, and manage cookies on any site you test. Nothing is ever collected or sent to us. See the full breakdown in our <a href="https://github.com/premnepak/qakit/blob/main/docs/PERMISSIONS.md" target="_blank" rel="noopener">permissions documentation</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Does QAKit cost anything or require a login?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>No. QAKit is free to use with no accounts, no subscriptions, and no ads.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Where can I report a bug or request a feature?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Open an issue on <a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">GitHub Issues</a> or email us directly at <a href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Final CTA ═══ -->
+    <section class="section" style="padding-block-start: 0;">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to simplify your QA workflow?</h2>
+          <p>Replace scattered single-purpose extensions with one fast, privacy-first toolkit built by QA engineers, for QA engineers.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Download QAKit v2.1.1</a>
+            <a class="btn btn-secondary" href="https://github.com/premnepak/qakit" target="_blank" rel="noopener">Star on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="site-logo" href="#top">
+          <img src="assets/icon48.png" alt="" width="24" height="24">
+          <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+          <span class="version-pill">v2.1.1</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#shortcuts">Shortcuts</a>
+          <a href="#install">Install</a>
+          <a href="privacypolicy.html">Privacy Policy</a>
+          <a href="https://github.com/premnepak/qakit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">GitHub Issues</a>
+          <a href="mailto:qakit.extension@gmail.com">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Built by Prem Nepak for the QA &amp; developer community.</span>
+        <span>Zero telemetry &middot; Manifest V3 &middot; Chrome &amp; Firefox</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
