@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="cr-r" x1="24" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ea4335"/>
+      <stop offset="1" stop-color="#d93025"/>
+    </linearGradient>
+    <linearGradient id="cr-g" x1="4" y1="13" x2="24" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34a853"/>
+      <stop offset="1" stop-color="#1e8e3e"/>
+    </linearGradient>
+    <linearGradient id="cr-y" x1="24" y1="13" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbbc04"/>
+      <stop offset="1" stop-color="#f29900"/>
+    </linearGradient>
+  </defs>
+  <!-- Red top arc -->
+  <path fill="url(#cr-r)" d="M24 2C15.9 2 8.8 6.4 5 13l8.6 15 10.4-6h21.8C44.9 10.8 35.5 2 24 2z"/>
+  <!-- Green bottom-left arc -->
+  <path fill="url(#cr-g)" d="M5 13C3.1 16.2 2 20 2 24c0 12.1 9.8 22 22 22l8.6-15-8.6-11H13.6L5 13z"/>
+  <!-- Yellow bottom-right arc -->
+  <path fill="url(#cr-y)" d="M24 14l9.5 16.5L24 46c12.1 0 22-9.9 22-22 0-3.7-.9-7.1-2.5-10H24z"/>
+  <!-- Subtle overlap shadows for depth -->
+  <path fill="#1a73e8" opacity=".12" d="M13.6 28L5 13l10.6 7.5z"/>
+  <!-- White ring -->
+  <circle cx="24" cy="24" r="10.2" fill="#ffffff"/>
+  <!-- Blue center dot -->
+  <circle cx="24" cy="24" r="8.2" fill="#1a73e8"/>
+</svg>

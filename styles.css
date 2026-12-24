@@ -1338,6 +1338,12 @@ kbd {
   border-color: color-mix(in srgb, var(--info) 55%, var(--border));
 }
 
+.store-brand-icon {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
 .store-card-head {
   display: flex;
   align-items: center;
