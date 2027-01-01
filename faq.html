@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script blocking="render">
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+
+  <title>FAQ &amp; Support — QAKit v2.2.0</title>
+  <meta name="description" content="Frequently asked questions, installation instructions, permissions overview, troubleshooting tips, and support channels for QAKit v2.2.0.">
+  <meta property="og:title" content="FAQ &amp; Support — QAKit v2.2.0">
+  <meta property="og:description" content="Answers about Chrome/Edge install, Popup vs. Workspace, Network Rules, Insert Scripts, permissions, and privacy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://premnepak.github.io/qakitextension/faq.html">
+  <meta property="og:image" content="https://premnepak.github.io/qakitextension/assets/og-image.png">
+  <link rel="icon" type="image/png" href="assets/icon48.png">
+  <link rel="apple-touch-icon" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="expect" href="#top" blocking="render">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html" aria-label="QAKit Home">
+        <img src="assets/icon48.png" alt="" width="30" height="30">
+        <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+        <span class="version-pill">v2.2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="features.html">Features</a></li>
+          <li><a href="help.html">User Guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="privacypolicy.html">Privacy</a></li>
+          <li><a href="faq.html" aria-current="page">FAQ</a></li>
+          <li class="nav-cta-item">
+            <a href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-download-btn" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" id="top">
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">FAQ &amp; Support</span>
+          </nav>
+
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>QAKit v2.2.0 &middot; Help &amp; Answers</span>
+          </div>
+
+          <h1>Frequently Asked <span class="text-gradient">Questions</span></h1>
+          <p class="hero-lead">
+            Quick answers on installation, permissions, Network Rules, privacy, and troubleshooting. Looking for step-by-step tool walkthroughs? Jump into the <a class="inline-link" href="help.html">Interactive User Guide</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Getting Started -->
+        <div class="faq-group">
+          <h2 class="faq-group-title">Getting Started &amp; Installation</h2>
+
+          <details class="faq-item" open>
+            <summary>
+              Where can I install QAKit?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Install QAKit directly from the <a class="inline-link" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Chrome Web Store</a> (for Google Chrome, Brave, Arc, Vivaldi, and Chromium browsers) or from <a class="inline-link" href="https://microsoftedge.microsoft.com/addons/detail/qakit/gnfgejjjefphomeejgicmfeglhebcdmm" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>. Store installs update automatically whenever a new version ships.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Can I install QAKit manually from GitHub Releases?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes — if you want to test a release zip locally:</p>
+              <ol class="steps-list">
+                <li>Download the latest zip from <a class="inline-link" href="https://github.com/premnepak/qakit/releases" target="_blank" rel="noopener">GitHub Releases</a> and extract it.</li>
+                <li>Open <code>chrome://extensions/</code> (or <code>edge://extensions/</code>) and enable <strong>Developer mode</strong>.</li>
+                <li>Click <strong>Load unpacked</strong> and select the extracted folder.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Does QAKit cost anything or require an account?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>No. QAKit is free to use with no accounts, no sign-up, no subscriptions, and no advertising.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Usage & Features -->
+        <div class="faq-group">
+          <h2 class="faq-group-title">Using QAKit &amp; Features</h2>
+
+          <details class="faq-item">
+            <summary>
+              When should I use the Popup vs. QAKit Workspace?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Use the popup for fast one-click actions — inspecting an element, grabbing a screenshot, checking cookies, or toggling an environment marker. Open <strong>QAKit Workspace</strong> in a dedicated tab when you want full-width space for managing Network Rules, reviewing Intercept Log, inspecting live analytics payloads, viewing Page Audit reports, or working with large JSON files.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Why do some tools ask me to select a Target Page in Workspace?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Because Workspace runs in its own tab, page-specific tools (Inspector, Page Audit, Cookies, Storage, Console, Analytics, Metadata, Geolocation) need to know which open browser tab to act on. Use the <strong>Target page</strong> dropdown in the Workspace header — it highlights automatically if a selection is required.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              How do I make Insert Scripts or Dynamic JS transforms work in Chrome?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Both <em>Insert Scripts</em> and <em>Dynamic JS</em> transforms in Network Rules use Chrome&rsquo;s <code>chrome.userScripts</code> API. In recent Chrome versions, you may need to open <code>chrome://extensions/</code> &rarr; QAKit <strong>Details</strong> and enable <strong>Allow User Scripts</strong>. Only run scripts and source URLs that you trust.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              How do I handle very large JSON files in JSON Viewer?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>In QAKit v2.2.0, valid JSON over 40,000 characters automatically switches to a fast virtualized viewport with on-demand syntax highlighting (click <strong>Edit raw</strong> to edit the source). Documents larger than 500,000 characters persist in local <code>IndexedDB</code> rather than <code>chrome.storage.local</code> so they survive tab reloads cleanly.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              What happened to the standalone Network Mock and Headers Modifier panels?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>In v2.1.1, those legacy panels were consolidated into the unified <strong>Network Rules</strong> system (10 rule types including <em>Modify Response</em>, <em>Modify Request</em>, <em>Modify Headers</em>, <em>Redirect</em>, <em>Block</em>, and more), paired with the live <strong>Intercept Log</strong>. Existing legacy rules were automatically migrated.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Privacy & Permissions -->
+        <div class="faq-group">
+          <h2 class="faq-group-title">Privacy, Permissions &amp; Troubleshooting</h2>
+
+          <details class="faq-item">
+            <summary>
+              Why does QAKit request broad browser permissions?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Permissions like <code>declarativeNetRequest</code>, <code>declarativeNetRequestFeedback</code>, <code>cookies</code>, <code>scripting</code>, <code>debugger</code>, <code>userScripts</code>, and <code>&lt;all_urls&gt;</code> are required so QAKit can inspect elements, mock requests, log matched rules, capture screenshots, spoof geolocation, and manage cookies on whichever site you test. Nothing is collected or sent to us. Read the complete breakdown in <a class="inline-link" href="privacypolicy.html#permissions">Privacy Policy &rarr; Permissions</a> or <a class="inline-link" href="https://github.com/premnepak/qakit/blob/main/docs/PERMISSIONS.md" target="_blank" rel="noopener">PERMISSIONS.md</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              How do I restrict QAKit to specific domains only?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Open QAKit <strong>Settings</strong> &rarr; <strong>Allowed Domains</strong> and list the hostnames you want QAKit to run on (with live preview). Leave it blank to enable QAKit on all web pages.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              A keyboard shortcut isn&rsquo;t firing — how do I fix it?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Another extension or OS shortcut may be claiming the same combination. Open <code>chrome://extensions/shortcuts</code> (or <code>edge://extensions/shortcuts</code>) to inspect and reassign QAKit&rsquo;s four global shortcuts. Also note that Chrome restricts extension scripts on built-in pages like <code>chrome://</code>, the Chrome Web Store, and the New Tab page.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              How do I clear all saved QAKit data?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Open QAKit <strong>Settings</strong> and click <strong>Reset to Defaults</strong> to wipe settings, rules, and history — or uninstall QAKit from your browser, which automatically clears all extension storage.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Support Cards ═══ -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Need more help?</span>
+          <h2>Reach out or explore the docs</h2>
+        </div>
+
+        <div class="support-grid">
+          <article class="support-card reveal">
+            <div class="feature-icon tone-info" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>Interactive User Guide</h3>
+            <p>Browse all 13 guide sections, 10 Network Rules sub-pages, 34 screenshots, and live quick-jump search.</p>
+            <a class="btn btn-secondary btn-sm" href="help.html">Open User Guide &rarr;</a>
+          </article>
+
+          <article class="support-card reveal">
+            <div class="feature-icon tone-violet" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3>GitHub Issues</h3>
+            <p>Found a bug or want to propose a feature? Report it directly in the QAKit GitHub repository.</p>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">Open Issue &rarr;</a>
+          </article>
+
+          <article class="support-card reveal">
+            <div class="feature-icon tone-emerald" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <h3>Direct Email</h3>
+            <p>Questions, team feedback, or privacy inquiries? Drop an email anytime.</p>
+            <a class="btn btn-primary btn-sm" href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html">
+            <img src="assets/icon48.png" alt="" width="24" height="24">
+            <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+            <span class="version-pill">v2.2.0</span>
+          </a>
+          <p>All-in-one, privacy-first browser toolkit for QA engineers and web developers. Zero telemetry, no accounts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="index.html#demo">Promo Video</a></li>
+            <li><a href="index.html#screenshots">Screenshots</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="help.html">User Guide</a></li>
+            <li><a href="help.html#rules">Network Rules Docs</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="faq.html">FAQ &amp; Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Links</h3>
+          <ul>
+            <li><a href="privacypolicy.html">Privacy Policy</a></li>
+            <li><a href="https://github.com/premnepak/qakit" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">Report an Issue</a></li>
+            <li><a href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Built by Prem Nepak for the QA &amp; developer community.</span>
+        <span>Zero telemetry &middot; Manifest V3 &middot; Chrome &amp; Edge</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

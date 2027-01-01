@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script blocking="render">
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+
+  <title>Features — QAKit v2.2.0</title>
+  <meta name="description" content="Explore every tool inside QAKit v2.2.0: Element &amp; Spacing Inspector, Capture &amp; Markup, 10 Network Rules, Intercept Log, Live Analytics, Page Audit, Cookies &amp; Storage, JSON Viewer, Text Compare, and Encoder/Decoder.">
+  <meta property="og:title" content="Features — QAKit v2.2.0 Browser Toolkit">
+  <meta property="og:description" content="25+ QA &amp; developer tools across popup and full-tab Workspace. Inspect, capture, mock REST &amp; GraphQL, audit, and debug faster.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://premnepak.github.io/qakitextension/features.html">
+  <meta property="og:image" content="https://premnepak.github.io/qakitextension/assets/og-image.png">
+  <link rel="icon" type="image/png" href="assets/icon48.png">
+  <link rel="apple-touch-icon" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="expect" href="#top" blocking="render">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html" aria-label="QAKit Home">
+        <img src="assets/icon48.png" alt="" width="30" height="30">
+        <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+        <span class="version-pill">v2.2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="features.html" aria-current="page">Features</a></li>
+          <li><a href="help.html">User Guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="privacypolicy.html">Privacy</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li class="nav-cta-item">
+            <a href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-download-btn" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ═══ Page Hero ═══ -->
+    <section class="page-hero" id="top">
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Features</span>
+          </nav>
+
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>QAKit v2.2.0 &middot; 25+ Tools &middot; Popup + Workspace</span>
+          </div>
+
+          <h1>Every tool QAs &amp; developers need, <span class="text-gradient">under one icon.</span></h1>
+          <p class="hero-lead">
+            Use the quick-launch popup for instant checks, or expand QAKit Workspace into a dedicated browser tab for deep network mocking, live analytics inspection, page audits, and large-file JSON exploration.
+          </p>
+
+          <nav class="policy-toc" aria-label="Jump to category">
+            <a href="#workspace">Workspace</a>
+            <a href="#network-rules">10 Network Rules</a>
+            <a href="#inspect-capture">Inspect &amp; Capture</a>
+            <a href="#analytics-audit">Analytics &amp; Audit</a>
+            <a href="#dev-tools">Developer Tools</a>
+            <a href="#session-utils">Session &amp; Utilities</a>
+            <a href="#shortcuts">Shortcuts</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Workspace ═══ -->
+    <section class="section" id="workspace">
+      <div class="container detail-split">
+        <div class="detail-copy">
+          <span class="section-eyebrow">Full-tab mode</span>
+          <h2>QAKit Workspace</h2>
+          <p>When a 420&times;600 popup isn&rsquo;t big enough, open QAKit Workspace in its own browser tab — keeping every rule builder, analytics stream, and code editor roomy and persistent.</p>
+          <ul class="detail-list">
+            <li><strong>Collapsible sidebar:</strong> switch to compact icon mode with flyout menus, grouped sections, and a quick search bar (<kbd>/</kbd> or <kbd>⌘K</kbd>).</li>
+            <li><strong>Target-tab selector:</strong> pick which browser tab page-specific tools inspect, with smart URL truncation and full-title tooltips.</li>
+            <li><strong>Contextual Help links:</strong> jump straight from any Network Rule header to its matching guide section inside Help.</li>
+            <li><strong>Live-synced theme &amp; storage:</strong> Light/Dark mode, rules, and settings stay synced instantly between popup and Workspace.</li>
+          </ul>
+          <a class="btn btn-secondary" href="help.html#navigation">Read Navigation guide &rarr;</a>
+        </div>
+        <figure class="detail-media reveal">
+          <img src="assets/screenshots/workspace-home-1280x800.png" alt="QAKit Workspace home screen with collapsible sidebar and grouped tool cards" width="1280" height="800" decoding="async">
+          <figcaption>QAKit Workspace — full-tab layout with target-tab selector and quick search</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══ 10 Network Rules ═══ -->
+    <section class="section section-alt" id="network-rules">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Upgraded in v2.2.0</span>
+          <h2>10 Network Rules &amp; Live Intercept Log</h2>
+          <p>Built on Chrome&rsquo;s native <code>declarativeNetRequest</code> engine with multi-condition rows, HTTP method targeting, presets, Test URL matching, bulk actions, groups, and JSON pack import/export.</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-hdr">01 &middot; Redirect</span>
+            <h3>Redirect Request</h3>
+            <p>Redirect URLs to another host/endpoint or serve an uploaded local <strong>Mock File</strong> directly for Fetch/XHR without hitting the server.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-mock">02 &middot; Replace</span>
+            <h3>Replace String</h3>
+            <p>Switch between <strong>Find &amp; Replace</strong> and regex rewrites, with optional/global matching and a one-click <em>Swap host &rarr; localhost</em> preset.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-mock">03 &middot; Query</span>
+            <h3>Modify Query Params</h3>
+            <p>Add, override, or remove multiple query parameters per rule — including a <strong>Remove all params</strong> action and preset.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-hdr">04 &middot; Request</span>
+            <h3>Modify Request</h3>
+            <p>Rewrite outgoing <strong>REST or GraphQL</strong> payloads using static templates or Dynamic JS transforms with editor formatting toolbar.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-hdr">05 &middot; Response</span>
+            <h3>Modify Response</h3>
+            <p>Mock API responses with custom status codes, REST/GraphQL payload filters, static JSON, or async Dynamic JS transforms.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-hdr">06 &middot; Headers</span>
+            <h3>Modify Headers</h3>
+            <p>Add, remove, or override request &amp; response headers in expandable tabs — plus a one-click <strong>Remove CSP</strong> preset.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-dly">07 &middot; UA</span>
+            <h3>User-Agent</h3>
+            <p>Spoof device and browser identities with expanded presets (Windows/BlackBerry/Symbian, Safari, IE11, Edge, Opera) or custom strings.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-mock">08 &middot; Scripts</span>
+            <h3>Insert Scripts</h3>
+            <p>Inject user-configured JS or CSS blocks or HTTP(S) source URLs with URL/Host/Path matching and runtime condition guards.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-blk">09 &middot; Block</span>
+            <h3>Block Request</h3>
+            <p>Cancel matching requests by URL, Host, or Path — with HTTP method filtering and multi-condition rules.</p>
+          </article>
+          <article class="rule-detail-card reveal">
+            <span class="rule-badge rb-dly">10 &middot; Delay</span>
+            <h3>Delay Requests</h3>
+            <p>Throttle Fetch/XHR calls with per-condition latency (up to 5,000 ms), HTTP method filters, and GraphQL payload filters.</p>
+          </article>
+        </div>
+
+        <div class="detail-split" style="margin-block-start:2.5rem">
+          <div class="detail-copy">
+            <h3>Verify rules instantly with Intercept Log</h3>
+            <p>Open <strong>Intercept Log</strong> in the popup or Workspace to watch a real-time stream of every matched redirect, header change, rewrite, mock, delay, block, and injected script.</p>
+            <ul class="detail-list">
+              <li><strong>Filter &amp; inspect:</strong> search by URL, filter by rule type, scope by target tab, pause/resume, and inspect full match details.</li>
+              <li><strong>Export anytime:</strong> export logs for bug tickets and send JSON payloads straight into JSON Viewer.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem">
+              <a class="btn btn-primary" href="help.html#rules">Network Rules docs &rarr;</a>
+              <a class="btn btn-secondary" href="help.html#intercept-log">Intercept Log docs &rarr;</a>
+            </div>
+          </div>
+          <figure class="detail-media reveal">
+            <img src="assets/screenshots/workspace-network-rules-1280x800.png" alt="QAKit Network Rules workspace interface" width="1280" height="800" loading="lazy" decoding="async">
+            <figcaption>Unified Network Rules builder with presets, URL tester, and contextual Help link</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Inspect & Capture ═══ -->
+    <section class="section" id="inspect-capture">
+      <div class="container">
+        <div class="detail-split is-reversed">
+          <div class="detail-copy">
+            <span class="section-eyebrow">Visual QA</span>
+            <h2>Inspect, Measure &amp; Annotate</h2>
+            <p>Inspect DOM structure, spacing, and typography directly on the page — then capture and mark up crisp screenshots without switching apps.</p>
+            <ul class="detail-list">
+              <li><strong>Element Inspector:</strong> hover to inspect tags, classes, IDs, <code>data-testid</code>, box model, computed CSS, contrast, a11y roles, and one-click locator generation (CSS, XPath, Playwright, Cypress). Drag floating panels anywhere.</li>
+              <li><strong>Spacing Inspector &amp; Pixel Ruler:</strong> visualize margins/padding, gap distances between elements, and lock multiple persistent ruler measurements side by side.</li>
+              <li><strong>Responsive Viewports:</strong> preview device sizes, custom dimensions, and portrait/landscape rotation.</li>
+              <li><strong>Screenshots &amp; Markup Editor:</strong> Capture Region, Element (via right-click), or auto-stitched Full Page screenshots. Edit in the full-screen Markup Editor with pen, rectangle, arrow, highlight, blur/redact, auto-numbered steps, text labels, crop, undo/redo, and Save As.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem">
+              <a class="btn btn-secondary" href="help.html#inspect">Inspect docs &rarr;</a>
+              <a class="btn btn-secondary" href="help.html#capture">Capture &amp; Markup docs &rarr;</a>
+            </div>
+          </div>
+          <div style="display:grid;gap:1rem">
+            <figure class="detail-media reveal">
+              <img src="assets/help/element-inspector.webp" alt="QAKit Element Inspector overlay showing test locators and computed styles" loading="lazy" decoding="async">
+              <figcaption>Element Inspector with Best Locators switcher (CSS, XPath, Playwright, Cypress)</figcaption>
+            </figure>
+            <figure class="detail-media reveal">
+              <img src="assets/help/markup-editor.webp" alt="QAKit full-screen Markup Editor with annotation toolbar" loading="lazy" decoding="async">
+              <figcaption>Full-screen Markup Editor — blur, arrows, step markers, text, and crop</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Analytics & Audit ═══ -->
+    <section class="section section-alt" id="analytics-audit">
+      <div class="container">
+        <div class="detail-split">
+          <div class="detail-copy">
+            <span class="section-eyebrow">Quality &amp; Tracking</span>
+            <h2>Live Analytics &amp; Page Audit</h2>
+            <p>Catch broken links, accessibility failures, missing security headers, and misconfigured tracking events before they reach production.</p>
+            <ul class="detail-list">
+              <li><strong>9 Analytics Platforms:</strong> GTM <code>dataLayer</code>, GA4, Adobe Analytics, Adobe DataLayer (ACDL), Tealium, Meta Pixel, Segment, Floodlight, and DDL — plus opt-in DOM events (clicks, navigation, errors, keypress, scroll, visibility).</li>
+              <li><strong>Target-Tab Scoping:</strong> Workspace Analytics defaults to your selected target tab with tab-scoped Clear, All Tabs view with hostname chips, search, filtering, and export.</li>
+              <li><strong>Page Audit Grading:</strong> grades for Performance, Security, and Accessibility, checking broken links (separate from inconclusive checks), broken images, alt text, contrast, console errors, and built-in spell checking.</li>
+              <li><strong>History &amp; Local AI Summary:</strong> keeps the last 10 audit runs per URL, plus an optional streaming on-device AI summary where supported by your browser.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem">
+              <a class="btn btn-secondary" href="help.html#analytics">Analytics docs &rarr;</a>
+              <a class="btn btn-secondary" href="help.html#audit">Page Audit docs &rarr;</a>
+            </div>
+          </div>
+          <div style="display:grid;gap:1rem">
+            <figure class="detail-media reveal">
+              <img src="assets/screenshots/workspace-page-audit-1280x800.png" alt="QAKit Page Audit dashboard showing grades and check summary" width="1280" height="800" loading="lazy" decoding="async">
+              <figcaption>Page Audit overview with Performance, Security &amp; Accessibility scores</figcaption>
+            </figure>
+            <figure class="detail-media reveal">
+              <img src="assets/screenshots/workspace-analytics-1280x800.png" alt="QAKit Live Analytics stream scoped to target tab" width="1280" height="800" loading="lazy" decoding="async">
+              <figcaption>Live Analytics feed with target-tab scoping and JSON payload highlighting</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Developer Tools ═══ -->
+    <section class="section" id="dev-tools">
+      <div class="container detail-split is-reversed">
+        <div class="detail-copy">
+          <span class="section-eyebrow">Full-tab editors</span>
+          <h2>JSON Viewer &amp; Text Compare</h2>
+          <p>Right-click any selected text on a web page to hand it straight into JSON Viewer or Text Compare — no copy-paste tab juggling required.</p>
+          <ul class="detail-list">
+            <li><strong>Virtualized JSON Viewer:</strong> valid JSON over 40,000 chars renders in a virtualized viewport with on-demand syntax highlighting. Documents over 500,000 chars persist cleanly in <strong>IndexedDB</strong>.</li>
+            <li><strong>Tree Explorer &amp; Find:</strong> browse deeply nested keys, sort keys, format/minify, escape/unescape, and search with <code>Ctrl+F</code> match navigation and highlight overlays.</li>
+            <li><strong>Text Compare:</strong> side-by-side diff with auto-sized line gutters, cross-pane Find (<code>Ctrl+F</code>), word-wrap toggle, and Prev/Next change navigation with target line flash.</li>
+          </ul>
+          <a class="btn btn-secondary" href="help.html#tools">Developer Tools docs &rarr;</a>
+        </div>
+        <div style="display:grid;gap:1rem">
+          <figure class="detail-media reveal">
+            <img src="assets/screenshots/workspace-json-viewer-1280x800.png" alt="QAKit JSON Viewer with syntax highlighting and Tree Explorer" width="1280" height="800" loading="lazy" decoding="async">
+            <figcaption>JSON Viewer — syntax highlighting, Find overlay, and Tree Explorer</figcaption>
+          </figure>
+          <figure class="detail-media reveal">
+            <img src="assets/help/text-compare.webp" alt="QAKit Text Compare side-by-side diff view" loading="lazy" decoding="async">
+            <figcaption>Text Compare — synchronized side-by-side diff with search and word wrap</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Session & Utilities ═══ -->
+    <section class="section section-alt" id="session-utils">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Everyday essentials</span>
+          <h2>Session Management &amp; Built-in Utilities</h2>
+          <p>Inspect state, simulate locations and timezones, verify JWT signatures, and keep staging vs. production unmistakably clear.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/></svg>
+            </div>
+            <h3>Cookie Manager</h3>
+            <p>Browse subdomain-aware cookies with collapsible detail cards, add new cookies with domain/path controls, edit values, delete, and filter by name.</p>
+            <div class="chip-list"><span class="chip">Add / Edit / Delete</span><span class="chip">Domain Filter</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-violet" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>Local &amp; Session Storage</h3>
+            <p>Separate top-level Workspace views for Local Storage and Session Storage with key filters, inline JSON formatting, raw copy, add/edit, and Clear All confirmation.</p>
+            <div class="chip-list"><span class="chip">localStorage</span><span class="chip">sessionStorage</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-rose" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+            </div>
+            <h3>Console Errors &amp; Env Marker</h3>
+            <p>Capture JS errors with severity filters, search, and optional path scoping (blank captures all paths). Pin Environment Marker corner ribbons so you never confuse staging and prod.</p>
+            <div class="chip-list"><span class="chip">Severity Filter</span><span class="chip">Env Ribbons</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-emerald" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+            </div>
+            <h3>Encoder / Decoder Workbench</h3>
+            <p>Decode JWTs and verify HMAC signatures, convert URL, Base64, HTML entities, JSON/Unicode escapes, Hex/Binary, and generate SHA-256 / HMAC-SHA256 hashes.</p>
+            <div class="chip-list"><span class="chip">JWT + HMAC</span><span class="chip">SHA-256</span><span class="chip">Base64 / Hex</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-info" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Time, Timezone &amp; World Clock</h3>
+            <p>Live World Clock with inline SVG country flags, pin/copy controls, and dedicated Epoch &amp; Timezone converter for debugging timestamps across regions.</p>
+            <div class="chip-list"><span class="chip">World Clock</span><span class="chip">Epoch Converter</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon tone-teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.75 7-13a7 7 0 1 0-14 0c0 5.25 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <h3>Geolocation &amp; Metadata</h3>
+            <p>Override browser coordinates via quick-city presets or custom lat/long. Scan page metadata with validation checks plus live SERP and Open Graph card previews.</p>
+            <div class="chip-list"><span class="chip">Geolocation</span><span class="chip">SERP &amp; OG Preview</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Complete Shortcuts Table ═══ -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Keyboard reference</span>
+          <h2>Global &amp; in-tool shortcuts</h2>
+          <p>Reassign global shortcuts anytime at <code>chrome://extensions/shortcuts</code>.</p>
+        </div>
+
+        <div class="policy-main" style="padding-block:0">
+          <div class="policy-card">
+            <div class="table-wrap">
+              <table class="policy-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Context / Tool</th>
+                    <th scope="col">Shortcut</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Global</strong></td><td><kbd>Ctrl+Shift+Q</kbd> / <kbd>⌘⇧Q</kbd></td><td>Toggle Element Inspector</td></tr>
+                  <tr><td><strong>Global</strong></td><td><kbd>Ctrl+Shift+Y</kbd> / <kbd>⌘⇧Y</kbd></td><td>Toggle Spacing Inspector</td></tr>
+                  <tr><td><strong>Global</strong></td><td><kbd>Ctrl+Shift+Z</kbd> / <kbd>⌘⇧Z</kbd></td><td>Capture Region screenshot</td></tr>
+                  <tr><td><strong>Global</strong></td><td><kbd>Ctrl+Shift+F</kbd> / <kbd>⌘⇧F</kbd></td><td>Capture Full Page screenshot</td></tr>
+                  <tr><td><strong>Spacing Inspector</strong></td><td><kbd>P</kbd> / <kbd>A</kbd> / hold <kbd>Alt</kbd></td><td>Pin overlay / toggle all page gaps / measure between elements</td></tr>
+                  <tr><td><strong>Overlays &amp; Ruler</strong></td><td><kbd>Esc</kbd></td><td>Clear active overlay or locked ruler lines and exit</td></tr>
+                  <tr><td><strong>Markup Editor</strong></td><td><kbd>V</kbd> <kbd>P</kbd> <kbd>R</kbd> <kbd>A</kbd> <kbd>H</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>T</kbd> <kbd>C</kbd></td><td>Select, Pen, Rect, Arrow, Highlight, Blur, Number, Text, Crop</td></tr>
+                  <tr><td><strong>Markup Editor</strong></td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> / <kbd>Ctrl+S</kbd></td><td>Undo, Redo, Save PNG</td></tr>
+                  <tr><td><strong>Workspace &amp; User Guide</strong></td><td><kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd></td><td>Focus sidebar tool search or User Guide search</td></tr>
+                  <tr><td><strong>JSON Viewer &amp; Text Compare</strong></td><td><kbd>Ctrl+F</kbd> / <kbd>⌘F</kbd></td><td>Focus the Find / Search box</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Final CTA ═══ -->
+    <section class="section" style="padding-block-start:0">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Want step-by-step instructions?</h2>
+          <p>Read the full interactive User Guide with 34 screenshots and live search, or install QAKit v2.2.0 in one click.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="help.html">Open User Guide &rarr;</a>
+            <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">
+              <img src="assets/chrome.svg" alt="" width="18" height="18">
+              Add to Chrome
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html">
+            <img src="assets/icon48.png" alt="" width="24" height="24">
+            <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+            <span class="version-pill">v2.2.0</span>
+          </a>
+          <p>All-in-one, privacy-first browser toolkit for QA engineers and web developers. Zero telemetry, no accounts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="index.html#demo">Promo Video</a></li>
+            <li><a href="index.html#screenshots">Screenshots</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="help.html">User Guide</a></li>
+            <li><a href="help.html#rules">Network Rules Docs</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="faq.html">FAQ &amp; Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Links</h3>
+          <ul>
+            <li><a href="privacypolicy.html">Privacy Policy</a></li>
+            <li><a href="https://github.com/premnepak/qakit" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">Report an Issue</a></li>
+            <li><a href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Built by Prem Nepak for the QA &amp; developer community.</span>
+        <span>Zero telemetry &middot; Manifest V3 &middot; Chrome &amp; Edge</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

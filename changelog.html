@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script blocking="render">
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+
+  <title>Changelog — QAKit v2.2.0</title>
+  <meta name="description" content="Release history for QAKit — see what's new in v2.2.0 and every previous release back to v1.0.0.">
+  <meta property="og:title" content="QAKit Changelog — What's New in v2.2.0">
+  <meta property="og:description" content="Mock File Redirect, GraphQL filtering, Dynamic JS transforms, Interactive User Guide, Virtualized JSON Viewer, and Indigo/Navy refresh.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://premnepak.github.io/qakitextension/changelog.html">
+  <meta property="og:image" content="https://premnepak.github.io/qakitextension/assets/og-image.png">
+  <link rel="icon" type="image/png" href="assets/icon48.png">
+  <link rel="apple-touch-icon" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="expect" href="#top" blocking="render">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html" aria-label="QAKit Home">
+        <img src="assets/icon48.png" alt="" width="30" height="30">
+        <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+        <span class="version-pill">v2.2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="features.html">Features</a></li>
+          <li><a href="help.html">User Guide</a></li>
+          <li><a href="changelog.html" aria-current="page">Changelog</a></li>
+          <li><a href="privacypolicy.html">Privacy</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li class="nav-cta-item">
+            <a href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-download-btn" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" id="top">
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Changelog</span>
+          </nav>
+
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>Latest release: v2.2.0 &middot; January 1, 2027</span>
+          </div>
+
+          <h1>What&rsquo;s new in <span class="text-gradient">QAKit</span></h1>
+          <p class="hero-lead">
+            Every feature, improvement, and fix shipped to QAKit. Follow releases in Semantic Versioning order or view the raw <a class="inline-link" href="https://github.com/premnepak/qakit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md on GitHub</a>.
+          </p>
+
+          <nav class="policy-toc" aria-label="Jump to version">
+            <a href="#v2-2-0">v2.2.0</a>
+            <a href="#v2-1-1">v2.1.1</a>
+            <a href="#v2-1-0">v2.1.0</a>
+            <a href="#v2-0-0">v2.0.0</a>
+            <a href="#v1-1-1">v1.1.1</a>
+            <a href="#v1-1-0">v1.1.0</a>
+            <a href="#v1-0-6">v1.0.6</a>
+            <a href="#v1-0-x">v1.0.0 – v1.0.5</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="changelog-layout">
+
+        <!-- v2.2.0 -->
+        <article class="release-card is-latest" id="v2-2-0">
+          <div class="release-head">
+            <span class="release-version">v2.2.0</span>
+            <span class="release-date">2027-01-01</span>
+            <span class="release-tag">Latest Release</span>
+          </div>
+
+          <div class="ny-banner">
+            <div>
+              <h3>Happy New Year 2027 from QAKit</h3>
+              <p>Kicking off 2027 with upgraded Network Rules, a refreshed indigo/navy design system, a searchable User Guide, and faster large-file JSON tooling.</p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="help.html">Explore Guide &rarr;</a>
+          </div>
+
+          <h3>Added</h3>
+          <ul>
+            <li><strong>Network Rules — Mock File Redirect, Find &amp; Replace &amp; Multi-Condition Rules:</strong>
+              serve uploaded local files directly from <em>Redirect Request</em>; use <em>Find &amp; Replace</em> alongside regex with a <em>Swap host &rarr; localhost</em> preset; add multiple parameter rows and <em>Remove all params</em> in <em>Modify Query Params</em>; filter <em>REST / GraphQL</em> payloads and run <em>Static / Dynamic JS</em> transforms in <em>Modify Request</em> &amp; <em>Modify Response</em>; manage expandable Request/Response header tabs (plus <em>Remove CSP</em>); target HTTP methods on <em>Block</em> &amp; <em>Delay</em> (with GraphQL delay filtering and per-condition delays up to 5,000 ms); add URL/Host/Path runtime guards on <em>Insert Scripts</em>; and enjoy expanded User-Agent presets.
+            </li>
+            <li><strong>Interactive User Guide — Search, Hash Routing &amp; Screenshots:</strong> client-side quick-jump search (<code>/</code> or <code>⌘K</code> / <code>Ctrl+K</code>), hash-routed multi-page navigation with Previous/Next pager, View all pages toggle, dedicated Network Rules sub-navigation bar, and 34 optimized screenshots.</li>
+            <li><strong>Contextual Network Rules Help Links:</strong> every Workspace Network Rules header links directly to its matching section at <code>workspace.html#help/&lt;section&gt;</code>.</li>
+            <li><strong>JSON Viewer Virtualized View &amp; IndexedDB Persistence:</strong> JSON over 40,000 characters renders in a virtualized viewport with on-demand syntax highlighting; documents over 500,000 characters persist in <code>IndexedDB</code> (<code>qakit_json_viewer_db</code>) instead of <code>chrome.storage.local</code>.</li>
+          </ul>
+
+          <h3>Changed</h3>
+          <ul>
+            <li><strong>Brand Refresh &amp; Indigo/Navy Design System:</strong> updated icons and rolled out the indigo/navy palette (<code>--accent</code>, <code>--brand-navy</code>, <code>--btn-primary</code>) with improved dark-mode contrast across every screen and injected overlay.</li>
+            <li><strong>Welcome Page New Year 2027 Refresh:</strong> celebratory QAKit-themed animated banner with Pause/Play control respecting <code>prefers-reduced-motion</code>.</li>
+            <li><strong>Workspace Analytics Target-Tab Scoping:</strong> defaults to the selected target tab with tab-scoped <em>Clear Tab</em>, <em>No target page selected</em> empty state, hostname chips in <em>All tabs</em> mode, and debounced rendering.</li>
+            <li><strong>Network Rules DNR Matching &amp; Compatibility:</strong> added <code>requestMethods</code> filtering, safer regex escaping, unified URL/Host/Path evaluators, and automatic <code>append</code> &rarr; <code>set</code> fallback for non-multi-value headers.</li>
+            <li><strong>JSON Viewer Performance &amp; Popup Polish:</strong> deferred hidden Tree rendering, smart caps for huge trees, debounced input/find, toned SVG icons on Home tiles, renamed <em>Region</em> &rarr; <em>Capture Region</em> and <em>Full Page</em> &rarr; <em>Capture Page</em>, and theme-aware screenshot toasts.</li>
+          </ul>
+
+          <h3>Removed &amp; Fixed</h3>
+          <ul>
+            <li><strong>Removed:</strong> extension icon console-error badge counter and popup Home <code>localStorage</code> key-count lookup.</li>
+            <li><strong>Fixed:</strong> JSON Viewer toolbar actions cancelling pending debounced input and preventing late workspace restoration from overwriting edits.</li>
+            <li><strong>Quality:</strong> added 15 end-to-end Network Rules Playwright tests plus expanded Analytics, Workspace, JSON Viewer, Metadata, and regression tests.</li>
+          </ul>
+        </article>
+
+        <!-- v2.1.1 -->
+        <article class="release-card" id="v2-1-1">
+          <div class="release-head">
+            <span class="release-version">v2.1.1</span>
+            <span class="release-date">2026-12-24</span>
+            <span class="release-tag minor">Feature Release</span>
+          </div>
+          <h3>Added</h3>
+          <ul>
+            <li><strong>Unified Network Intercept Log:</strong> live stream of matched requests, rewrites, headers, mocks, delays, blocks, and injected scripts using <code>declarativeNetRequestFeedback</code>.</li>
+            <li><strong>Analytics DOM Events Settings:</strong> opt-in browser/DOM event categories (clicks, navigation, errors, session start, keypress, scroll, visibility).</li>
+            <li><strong>Collapsible Workspace Sidebar &amp; Footer Menu:</strong> compact icon mode, flyout menus, quick search, and footer overflow menu.</li>
+            <li><strong>Security Policy &amp; Dependabot:</strong> updated <code>SECURITY.md</code> and added <code>.github/dependabot.yml</code>.</li>
+          </ul>
+          <h3>Changed &amp; Removed</h3>
+          <ul>
+            <li>Replaced the single Network Rules tile on Home with 10 individual rule-type tiles.</li>
+            <li>Removed legacy standalone Network Mock and Headers Modifier panels — consolidated into Network Rules.</li>
+            <li>Standardized rule terminology (<em>Block Request</em>, <em>Modify Query Params</em>, <em>Modify Request</em>, <em>Modify Response</em>) and added inline SVG country flags to World Clock.</li>
+          </ul>
+        </article>
+
+        <!-- v2.1.0 -->
+        <article class="release-card" id="v2-1-0">
+          <div class="release-head">
+            <span class="release-version">v2.1.0</span>
+            <span class="release-date">2026-12-13</span>
+            <span class="release-tag minor">Feature Release</span>
+          </div>
+          <ul>
+            <li><strong>Context Menu Selection Handoff:</strong> right-click selected page text straight into JSON Viewer or Text Compare; <em>Capture Element</em> grabs the clicked element directly.</li>
+            <li><strong>Workspace Submenus &amp; Find:</strong> added Find/Search (<code>Ctrl+F</code>) to both JSON Viewer and Text Compare, Word Wrap toggle, Console severity filters, and streaming local AI summary on Page Audit.</li>
+            <li><strong>Encoder / Decoder Workbench:</strong> HTML entities, JSON/Unicode escapes, Hex/Binary, SHA-256/HMAC-SHA256 hashing, and JWT HMAC verification.</li>
+            <li><strong>Live Theme Sync:</strong> shared <code>tokens.css</code> and <code>theme-sync.js</code> for instant light/dark synchronization across every window.</li>
+          </ul>
+        </article>
+
+        <!-- v2.0.0 -->
+        <article class="release-card" id="v2-0-0">
+          <div class="release-head">
+            <span class="release-version">v2.0.0</span>
+            <span class="release-date">2026-12-04</span>
+            <span class="release-tag minor">Major Release</span>
+          </div>
+          <ul>
+            <li><strong>QAKit Workspace:</strong> introduced full-tab workspace with searchable sidebar and target-tab selector.</li>
+            <li><strong>Draggable Inspector Panels:</strong> drag Element and Spacing Inspector floating panels anywhere in the viewport.</li>
+            <li><strong>Network Rules Expansion:</strong> full rule builders including Insert Scripts (via <code>userScripts</code>), User-Agent spoofing, and capped request delays.</li>
+            <li><strong>Encoder / Decoder:</strong> standalone workspace for JWT, URL, and Base64 tools.</li>
+          </ul>
+        </article>
+
+        <!-- v1.1.1 -->
+        <article class="release-card" id="v1-1-1">
+          <div class="release-head">
+            <span class="release-version">v1.1.1</span>
+            <span class="release-date">2026-11-29</span>
+            <span class="release-tag patch">Maintenance</span>
+          </div>
+          <ul>
+            <li>Fixed Network Rules form scrolling in fixed-height popup, corrected help guidance for block/redirect rules, and resolved concurrent initialization race conditions.</li>
+            <li>Added Playwright Page Object test architecture across popup and standalone tools.</li>
+          </ul>
+        </article>
+
+        <!-- v1.1.0 -->
+        <article class="release-card" id="v1-1-0">
+          <div class="release-head">
+            <span class="release-version">v1.1.0</span>
+            <span class="release-date">2026-11-26</span>
+            <span class="release-tag minor">Feature Release</span>
+          </div>
+          <ul>
+            <li>Added cookie creation and storage key creation directly inside Cookie Manager and Storage panels.</li>
+            <li>Introduced Phase 1 centralized Network Rules system with groups, bulk toggles, and <code>qakit-network-rules</code> JSON pack import/export.</li>
+            <li>Added Request/Response/Req+Res header targeting and improved Page Audit inconclusive vs. broken link handling.</li>
+          </ul>
+        </article>
+
+        <!-- v1.0.6 -->
+        <article class="release-card" id="v1-0-6">
+          <div class="release-head">
+            <span class="release-version">v1.0.6</span>
+            <span class="release-date">2026-07-22</span>
+            <span class="release-tag minor">Feature Release</span>
+          </div>
+          <ul>
+            <li><strong>Adobe DataLayer (ACDL) capture:</strong> early document-load hook for <code>window.adobeDataLayer</code> events.</li>
+            <li><strong>Session Storage tab &amp; key filter:</strong> browse, search, edit, and delete <code>sessionStorage</code> alongside <code>localStorage</code>.</li>
+            <li>Fixed cold service-worker Analytics 0-event race and JSON Viewer Tree View scrolling.</li>
+          </ul>
+        </article>
+
+        <!-- v1.0.0 - v1.0.5 -->
+        <article class="release-card" id="v1-0-x">
+          <div class="release-head">
+            <span class="release-version">v1.0.0 – v1.0.5</span>
+            <span class="release-date">Apr – Jun 2026</span>
+            <span class="release-tag patch">Foundation Releases</span>
+          </div>
+          <ul>
+            <li><strong>v1.0.5 (2026-06-09):</strong> version alignment across manifests and docs.</li>
+            <li><strong>v1.0.4 (2026-05-10):</strong> persisted screenshot dataURLs in <code>chrome.storage.session</code> so Markup never loses captures after service-worker restarts; full regression suite completed.</li>
+            <li><strong>v1.0.2 (2026-05-07):</strong> launched full-screen <strong>Markup Annotation Editor</strong>, fixed global screenshot shortcuts (<code>Ctrl+Shift+Z</code> / <code>F</code>), added persistent multi-line Ruler measurements, Save-As dialog, and redesigned Element Inspector Best Locators switcher.</li>
+            <li><strong>v1.0.1 (2026-05-01):</strong> added Playwright E2E tests and sibling gap distance display in Spacing Inspector.</li>
+            <li><strong>v1.0.0 (2026-04-29):</strong> first public Chrome Web Store release with Privacy Policy, Help guide, Page Audit history persistence, and console noise filtering.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html">
+            <img src="assets/icon48.png" alt="" width="24" height="24">
+            <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+            <span class="version-pill">v2.2.0</span>
+          </a>
+          <p>All-in-one, privacy-first browser toolkit for QA engineers and web developers. Zero telemetry, no accounts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="index.html#demo">Promo Video</a></li>
+            <li><a href="index.html#screenshots">Screenshots</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="help.html">User Guide</a></li>
+            <li><a href="help.html#rules">Network Rules Docs</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="faq.html">FAQ &amp; Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Links</h3>
+          <ul>
+            <li><a href="privacypolicy.html">Privacy Policy</a></li>
+            <li><a href="https://github.com/premnepak/qakit" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">Report an Issue</a></li>
+            <li><a href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Built by Prem Nepak for the QA &amp; developer community.</span>
+        <span>Zero telemetry &middot; Manifest V3 &middot; Chrome &amp; Edge</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

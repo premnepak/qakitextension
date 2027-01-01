@@ -1,8 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   QAKit Marketing Website — Interactions
+   QAKit Website (v2.2.0) — Shared Interactions
    - Two-state color-scheme toggle synchronized with <meta name="color-scheme">
    - Adaptive responsive navbar (popover when narrow, inline when wide)
    - Interactive product preview tabs & browser install tabs
+   - Privacy-first click-to-load YouTube promo video facade
+   - Native <dialog> screenshot lightbox viewer
    - Scroll reveal fallback for browsers without animation-timeline: view()
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -116,7 +118,6 @@
     resizeObserver.observe(siteMenu);
     updateNavLayout();
 
-    // Close mobile popover smoothly when clicking an in-page link.
     siteMenu.addEventListener('click', (event) => {
       const link = event.target.closest('a');
       if (link && !header.classList.contains('is-wide') && typeof siteMenu.hidePopover === 'function') {
@@ -177,7 +178,76 @@
 
   initTabs('[role="tablist"]');
 
-  /* ── 4. Scroll Reveal Fallback (only when native View Timeline missing) ── */
+  /* ── 4. Privacy-First Click-to-Load YouTube Video Facade ───────────────── */
+  document.querySelectorAll('.video-facade[data-youtube-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const videoId = btn.dataset.youtubeId;
+      const title = btn.dataset.videoTitle || 'QAKit Promo Video';
+      if (!videoId) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+      const shell = btn.closest('.video-shell');
+      if (shell) {
+        shell.replaceChildren(iframe);
+        iframe.focus();
+      }
+    });
+  });
+
+  /* ── 5. Native <dialog> Screenshot Lightbox ────────────────────────────── */
+  const lightboxTriggers = document.querySelectorAll('[data-lightbox-src]');
+  if (lightboxTriggers.length && 'HTMLDialogElement' in window) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'lightbox-dialog';
+    dialog.setAttribute('aria-labelledby', 'lightboxTitle');
+
+    const head = document.createElement('div');
+    head.className = 'lightbox-head';
+
+    const titleEl = document.createElement('p');
+    titleEl.className = 'lightbox-title';
+    titleEl.id = 'lightboxTitle';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'lightbox-close';
+    closeBtn.setAttribute('aria-label', 'Close preview');
+    closeBtn.textContent = '✕';
+
+    head.append(titleEl, closeBtn);
+
+    const body = document.createElement('div');
+    body.className = 'lightbox-body';
+
+    const img = document.createElement('img');
+    img.alt = '';
+    body.append(img);
+
+    dialog.append(head, body);
+    document.body.append(dialog);
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    lightboxTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        img.src = trigger.dataset.lightboxSrc || '';
+        img.alt = trigger.dataset.lightboxAlt || trigger.dataset.lightboxTitle || 'Screenshot preview';
+        titleEl.textContent = trigger.dataset.lightboxTitle || 'Screenshot preview';
+        dialog.showModal();
+      });
+    });
+  }
+
+  /* ── 6. Scroll Reveal Fallback (only when native View Timeline missing) ── */
   const supportsScrollTimeline =
     window.CSS &&
     CSS.supports('(animation-timeline: view()) and (animation-range: entry)');

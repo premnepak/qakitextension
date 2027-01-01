@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script blocking="render">
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+
+  <title>User Guide — QAKit v2.2.0</title>
+  <meta name="description" content="Complete interactive User Guide for QAKit v2.2.0 — covering every inspection tool, screenshot capture, 10 Network Rules, Intercept Log, Live Analytics, Page Audit, Cookies, Storage, JSON Viewer, Text Compare, and shortcuts.">
+  <meta property="og:title" content="QAKit v2.2.0 — Interactive User Guide">
+  <meta property="og:description" content="Searchable multi-section User Guide with 34 screenshots covering every QAKit tool and all 10 Network Rules.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://premnepak.github.io/qakitextension/help.html">
+  <meta property="og:image" content="https://premnepak.github.io/qakitextension/assets/og-image.png">
+  <link rel="icon" type="image/png" href="assets/icon48.png">
+  <link rel="apple-touch-icon" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="help.css">
+  <link rel="expect" href="#main" blocking="render">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ═══ Header ═══ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html" aria-label="QAKit Home">
+        <img src="assets/icon48.png" alt="" width="30" height="30">
+        <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+        <span class="version-pill">v2.2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="features.html">Features</a></li>
+          <li><a href="help.html" aria-current="page">User Guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="privacypolicy.html">Privacy</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li class="nav-cta-item">
+            <a href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-download-btn" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="help-doc">
+<div class="top-fixed">
+<!-- ═══════════════════════════════════════════════════════════════════════ HERO -->
+<div class="hero-wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-main">
+        <img class="brand-logo" src="assets/icon48.png" alt="QAKit">
+        <div>
+          <h1><span class="brand-qa">QA</span><span class="brand-kit">Kit</span> User Guide</h1>
+          <p class="hero-meta">Your complete QA &amp; developer toolkit · Version 2.2.0 · Built by Prem Nepak</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <div class="help-search" id="helpSearch" role="search">
+          <button type="button" class="help-search-toggle" id="helpSearchToggle" aria-label="Search User Guide" title="Search User Guide (/)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
+          <div class="help-search-field">
+            <svg class="help-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="helpSearchInput" class="help-search-input" placeholder="Search guide…" aria-label="Search User Guide" role="combobox" aria-expanded="false" aria-controls="helpSearchResults" aria-autocomplete="list" autocomplete="off">
+            <kbd class="help-search-kbd" id="helpSearchKbd" aria-hidden="true">/</kbd>
+            <button type="button" class="help-search-clear" id="helpSearchClear" aria-label="Clear search" title="Clear search" hidden>✕</button>
+          </div>
+          <div class="help-search-results" id="helpSearchResults" hidden></div>
+        </div>
+        <a class="hero-pill" href="changelog.html">What's new →</a>
+      </div>
+    </div>
+    <nav class="hero-nav" aria-label="User Guide sections">
+      <a href="#overview">Overview</a>
+      <a href="#navigation">Navigation</a>
+      <a href="#inspect">Inspect &amp; Measure</a>
+      <a href="#capture">Capture</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#rules">Network Rules</a>
+      <a href="#intercept-log">Intercept Log</a>
+      <a href="#audit">Page Audit</a>
+      <a href="#session">Session &amp; Env</a>
+      <a href="#utilities">Utilities</a>
+      <a href="#tools">Developer Tools</a>
+      <a href="#settings">Settings</a>
+      <a href="#shortcuts">Shortcuts</a>
+    </nav>
+    <nav class="hero-subnav" id="rulesSubNav" aria-label="Network Rules pages" hidden>
+      <a href="#rules"><span class="hero-subnav-dot" data-tone="slate" aria-hidden="true"></span>Overview</a>
+      <a href="#net-rules-redirect-request"><span class="hero-subnav-dot" data-tone="emerald" aria-hidden="true"></span>Redirect</a>
+      <a href="#net-rules-replace-string"><span class="hero-subnav-dot" data-tone="emerald" aria-hidden="true"></span>Replace</a>
+      <a href="#net-rules-query-params"><span class="hero-subnav-dot" data-tone="emerald" aria-hidden="true"></span>Query Params</a>
+      <a href="#net-rules-modify-request"><span class="hero-subnav-dot" data-tone="blue" aria-hidden="true"></span>Modify Request</a>
+      <a href="#net-rules-modify-response"><span class="hero-subnav-dot" data-tone="blue" aria-hidden="true"></span>Modify Response</a>
+      <a href="#net-rules-headers"><span class="hero-subnav-dot" data-tone="indigo" aria-hidden="true"></span>Headers</a>
+      <a href="#net-rules-user-agent"><span class="hero-subnav-dot" data-tone="indigo" aria-hidden="true"></span>User-Agent</a>
+      <a href="#net-rules-scripts"><span class="hero-subnav-dot" data-tone="violet" aria-hidden="true"></span>Scripts</a>
+      <a href="#net-rules-block"><span class="hero-subnav-dot" data-tone="rose" aria-hidden="true"></span>Block</a>
+      <a href="#net-rules-delay"><span class="hero-subnav-dot" data-tone="amber" aria-hidden="true"></span>Delay</a>
+    </nav>
+  </header>
+</div>
+</div><!-- .top-fixed -->
+
+<div class="content-scroll">
+<div class="content">
+
+<!-- ═══════════════════════════════════════════════════════════════════════ OVERVIEW -->
+<div class="section" id="overview">
+  <div class="overview-split">
+    <div class="overview-main">
+      <h2><span class="h2-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span> Overview</h2>
+
+      <p>QAKit is a Chrome extension built specifically for QA engineers and developers who test web applications. It sits inside your browser and gives you instant access to inspection tools, screenshot capture, analytics monitoring, network request mocking, accessibility auditing, and much more — all without leaving the page you're testing.</p>
+
+      <p>QAKit works on any web application. Configure the allowed domains in Settings to restrict it to specific sites, or leave blank to enable it everywhere.</p>
+
+      <div class="overview-callouts">
+        <div class="tip"><strong>Pure launcher design:</strong> QAKit opens on the Home screen every time. Every tool is a tile on the Home grid — tap a tile to slide that tool in as a full-screen overlay. Tap <strong>← Home</strong> in the top-left of any tool to return.</div>
+        <div class="info"><strong>Support &amp; feedback:</strong> Questions, bug reports, or feature requests? Email <a href="mailto:qakit.extension@gmail.com" class="inline-link">qakit.extension@gmail.com</a></div>
+      </div>
+
+      <h3>Home screen groups</h3>
+      <table>
+        <tr><th>Group</th><th>Tools</th></tr>
+        <tr><td><strong>Quick Tools</strong></td><td>Inspect, Spacing, Viewports, Page Audit, Analytics, Annotate, Capture Region, Capture Page</td></tr>
+        <tr><td><strong>Network Rules</strong></td><td>10 individual rule-type tiles: Redirect, Headers, Block, Replace, Query, Request, Response, User-Agent, Scripts, Delay</td></tr>
+        <tr><td><strong>Session &amp; Environment</strong></td><td>Env Marker, Cookies, Storage, Console</td></tr>
+        <tr><td><strong>Utilities</strong></td><td>Time, Encode, Geolocation, Metadata</td></tr>
+        <tr><td><strong>Tools</strong></td><td>JSON Viewer ↗, Text Compare ↗, Help</td></tr>
+      </table>
+      <p class="overview-note"><strong>Pixel Ruler</strong> and <strong>Element Screenshot</strong> are also available from <strong>QAKit Workspace</strong> and the right-click context menu.</p>
+    </div>
+    <figure class="help-shot">
+      <img src="assets/help/home-popup.webp" alt="QAKit popup home screen showing Quick Tools, Network Rules, Session &amp; Environment, Utilities, and Tools tile groups" width="416" height="597" decoding="async">
+      <figcaption>QAKit popup Home screen with the Workspace banner and all five tool groups.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ NAVIGATION -->
+<div class="section" id="navigation">
+  <h2><span class="h2-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span> Navigation</h2>
+  <p class="h2-sub">How to move around QAKit</p>
+
+  <h3>Opening a tool</h3>
+  <p>Tap any tile on the Home grid. The corresponding tool panel slides in from the right, covering the Home grid. The QAKit header and footer remain visible at all times.</p>
+
+  <h3>Going back to Home</h3>
+  <p>Every tool panel has a <strong>← Home</strong> button in the top-left corner of the panel header. Clicking it slides the tool away and returns you to the Home grid.</p>
+
+  <h3>Opening Settings</h3>
+  <p>Click the <strong>⚙ Settings</strong> button in the QAKit header bar. Settings slides in as a panel. Use ← Home to close it.</p>
+
+  <h3>Tools that open in Workspace</h3>
+  <p>JSON Viewer, Text Compare, and Help all open directly inside <strong>QAKit Workspace</strong> from Home (and the popup footer links for Privacy and Help open inside Workspace too). This gives editing tools and documentation full-tab space.</p>
+
+  <h3>Navigating the User Guide</h3>
+  <p>The User Guide opens in paged mode so each topic is easy to scan: use the top section pills, the <strong>Previous / Next</strong> pager at the bottom, or <strong>View all pages</strong> / <strong>Single-page view</strong>. Press <kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> to search headings and content, and jump straight to any section with hash URLs such as <code>help.html#net-rules-redirect-request</code> (or <code>workspace.html#help/net-rules-redirect-request</code> inside the extension).</p>
+
+  <h3>Live Home tile hints</h3>
+  <p>Several Home tiles show live status directly on the tile without opening the tool: <strong>Analytics</strong> (event count), <strong>Env Marker</strong> (enabled environments), <strong>Cookies</strong> (count for the active domain), <strong>Console</strong> (captured error count), and <strong>Geolocation</strong> (active city override).</p>
+
+  <h3>QAKit Workspace (Full-Tab Mode)</h3>
+  <p>Click the <strong>Workspace banner</strong> on Home, <strong>Workspace ↗</strong> in the popup header (or <strong>Open in Workspace</strong> inside supported panels) to open QAKit in a full browser tab with a persistent sidebar:</p>
+  <ul>
+    <li><strong>Collapsible sidebar</strong> — toggle compact icon mode (with flyout menus and a quick search button) and collapse/expand navigation groups: <strong>Page tools</strong>, <strong>Network &amp; session</strong>, and <strong>Utilities</strong>.</li>
+    <li><strong>Sidebar footer</strong> — quick links to <strong>Settings</strong>, <strong>Help</strong>, and the <strong>More</strong> menu (<strong>Changelog</strong>, <strong>Privacy Policy</strong>, <strong>Welcome</strong>).</li>
+    <li><strong>Quick search</strong> — press <kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> in Workspace to filter tools by name or description.</li>
+    <li><strong>Target tab selector</strong> — choose which open browser tab page-specific tools (Inspect, Audit, Cookies, Storage, etc.) should target. It is hidden on non-target routes; if a page-specific tool needs a tab or encounters a navigation error, the selector pulses to prompt you to pick one.</li>
+    <li><strong>Shared storage</strong> — saved rules, settings, and environment markers sync immediately between the popup and Workspace.</li>
+  </ul>
+  <ol class="steps">
+    <li>Open the page you want to test in a regular browser tab.</li>
+    <li>Click the QAKit icon and press the <strong>Workspace banner</strong> (or <strong>Workspace ↗</strong>) to open a full-tab session.</li>
+    <li>Pick your test page from the <strong>Target page</strong> dropdown in the top bar (required for page-specific tools such as Inspector, Page Audit, Cookies, Storage, Console, Metadata, and Geolocation).</li>
+    <li>Select any tool from the sidebar — or press <kbd>/</kbd> to search — and use <strong>Settings</strong> / <strong>Help</strong> in the sidebar footer anytime.</li>
+  </ol>
+  <figure class="help-shot">
+    <img src="assets/help/workspace-home.jpg" alt="QAKit Workspace full-tab home screen with collapsible sidebar, target tab selector, quick search, and grouped tool cards" width="1907" height="939" loading="lazy" decoding="async">
+    <figcaption>QAKit Workspace full-tab mode with the collapsible sidebar, target page selector, and tool groups.</figcaption>
+  </figure>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ INSPECT -->
+<div class="section" id="inspect">
+  <h2><span class="h2-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M21 21l-4.35-4.35"/></svg></span> Inspect &amp; Measure</h2>
+  <p class="h2-sub">DOM inspection, spacing measurement, ruler and responsive preview</p>
+
+  <div class="feat-grid">
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M21 21l-4.35-4.35"/></svg></span> Element Inspector</div>
+      <p>Hover over any element on the page to see its CSS properties, dimensions, computed styles, test attributes, and accessibility role in a live tooltip. Click to pin the inspection to one element.</p>
+      <p>Drag the tooltip's title bar to move it out of the way, pinned or unpinned. Its position is kept until you exit the inspector.</p>
+      <ul>
+        <li>Displays element tag, ID, classes, test ID attribute</li>
+        <li>Shows box model: width, height, margin, padding, border</li>
+        <li>Highlights the element with a blue overlay</li>
+        <li>Keyboard shortcut: <kbd>⌘⇧Q</kbd> / <kbd>Ctrl⇧Q</kbd></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span> Spacing Inspector</div>
+      <p>Measures the exact spacing between elements. Hover to see margin and padding guides drawn on screen as coloured overlays (orange = margin, blue = padding).</p>
+      <p>Drag the panel's title bar to move it out of the way, pinned or unpinned. Press <kbd>P</kbd> to pin/unpin; its position is kept until you exit the inspector.</p>
+      <ul>
+        <li>Shows pixel values for all four sides</li>
+        <li>Press <kbd>A</kbd> to toggle all visible page gaps on screen</li>
+        <li>Hold <kbd>Alt</kbd> to measure distance between two elements</li>
+        <li>Keyboard shortcut: <kbd>⌘⇧Y</kbd> / <kbd>Ctrl⇧Y</kbd></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg></span> Ruler</div>
+      <p>Place precise pixel measurements anywhere on the page. Each two-click sequence locks a teal measurement line on screen — you can keep placing new measurements without losing the previous ones.</p>
+      <ul>
+        <li>First click sets the start point (yellow active line follows the cursor)</li>
+        <li>Second click <strong>locks</strong> the line permanently (teal, with distance label showing px · Δx · Δy)</li>
+        <li>All locked lines stay visible so you can compare multiple measurements at once</li>
+        <li>Press Esc to clear all measurements and close the Ruler</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M12 18h.01"/></svg></span> Responsive Preview</div>
+      <p>Preview the current page across multiple device sizes <strong>side by side</strong> in an interactive overlay without resizing your browser window. Pick up to <strong>6 viewports</strong> at once or add custom sizes.</p>
+      <ul>
+        <li>Default presets: Mobile S (375×667), Mobile L (414×896), Tablet (768×1024), Desktop (1280×800), Wide (1440×900), Full HD (1920×1080)</li>
+        <li>Inline edit preset names or dimensions, or click rotate to swap width &amp; height</li>
+        <li>Add custom device presets (name, width, height) and click <strong>Reset</strong> anytime</li>
+        <li>Click <strong>Launch Preview</strong> to open the side-by-side overlay</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="help-shot-grid">
+    <figure class="help-shot">
+      <img src="assets/help/element-inspector.webp" alt="Element Inspector overlay showing element tag, class, role, ARIA label, and Best Locators in CSS, XPath, Playwright, and Cypress modes" width="761" height="698" loading="lazy" decoding="async">
+      <figcaption>Element Inspector with Best Locators (CSS, XPath, Playwright, Cypress) and copy actions.</figcaption>
+    </figure>
+    <figure class="help-shot">
+      <img src="assets/help/spacing-inspector.webp" alt="Spacing Inspector overlay showing element dimensions, padding guides, gap to next element, layout properties, colors, and font details" width="661" height="692" loading="lazy" decoding="async">
+      <figcaption>Spacing Inspector showing padding guides, element gap (8 px), layout, and typography details.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="help-shot">
+    <img src="assets/help/responsive-viewports.webp" alt="Responsive Viewports preview comparing Mobile S (375x667), Mobile L (414x896), Tablet (768x1024), and Desktop layouts side by side" width="1911" height="948" loading="lazy" decoding="async">
+    <figcaption>Responsive Viewports preview showing Mobile S (375×667), Mobile L (414×896), Tablet (768×1024), and Desktop side by side.</figcaption>
+  </figure>
+
+  <h3>Quick steps: Responsive Preview &amp; Pixel Ruler</h3>
+  <ol class="steps">
+    <li>Open <strong>Viewports</strong> from the popup Home screen (or Workspace sidebar).</li>
+    <li>Check up to <strong>6 viewport presets</strong> — click any name or dimension to edit inline, click the rotate icon to swap width &amp; height, or add a custom size under <strong>Add Custom Viewport</strong>.</li>
+    <li>Click <strong>Launch Preview</strong> to open the side-by-side overlay directly on the target page.</li>
+    <li>To place pixel measurements, launch <strong>Ruler</strong> from <strong>Workspace → Inspector &amp; Spacing</strong> (or right-click on the page → <strong>QAKit</strong>), click a start point and end point to lock each teal line, and press <kbd>Esc</kbd> to clear and exit.</li>
+  </ol>
+
+  <div class="tip"><strong>Mutually exclusive:</strong> Only one inspection tool can be active at a time. Opening Spacing automatically closes Inspect and Ruler, and vice versa.</div>
+
+  <div class="tip"><strong>Returns to Home:</strong> After triggering Inspect, Spacing, or Ruler from the Home tile, QAKit closes and the tool runs on the page. The next time you open QAKit you land on Home, not inside Page Kit.</div>
+
+  <h3>Best Test Locator</h3>
+  <p>While the Element Inspector is active, the overlay shows a <strong>Best locator</strong> chip — QAKit's pick of the most reliable selector for the element you're hovering. The chip is colour-coded:</p>
+  <ul>
+    <li><span class="badge">Green</span> — a stable, high-confidence locator (a test attribute or unique <code>id</code>)</li>
+    <li><span class="badge badge-amber">Amber</span> — a usable fallback (accessible attribute, short text, or class/tag)</li>
+  </ul>
+  <p>The pick order, from strongest to weakest, is:</p>
+  <ol>
+    <li>The element's own test attribute — <code>data-testid</code>, <code>data-cy</code>, <code>data-test</code>, or <code>data-qa</code> (the attribute name is configurable in Settings)</li>
+    <li>The element's own <code>id</code></li>
+    <li>An accessible attribute — <code>aria-label</code>, <code>name</code>, or <code>role</code></li>
+    <li>Short visible text on links, buttons, or labels (≤ 40 characters)</li>
+    <li>The nearest ancestor that carries a test attribute (the locator targets the original element via that ancestor)</li>
+    <li>A class or tag selector as a last resort</li>
+  </ol>
+
+  <h4>Output styles &amp; copy actions</h4>
+  <p>Use the style toggle in the inspector to switch between <strong>CSS</strong>, <strong>XPath</strong>, <strong>Playwright</strong>, and <strong>Cypress</strong>. The copy button emits a ready-to-paste line in the chosen style:</p>
+  <table>
+    <tr><th>Style</th><th>Example output</th></tr>
+    <tr><td>CSS</td><td><code>[data-testid="submit-btn"]</code></td></tr>
+    <tr><td>XPath</td><td><code>//button[normalize-space()="Submit"]</code></td></tr>
+    <tr><td>Playwright</td><td><code>page.getByTestId('submit-btn')</code> · <code>page.getByRole('button', { name: 'Submit' })</code> · <code>page.locator('…')</code></td></tr>
+    <tr><td>Cypress</td><td><code>cy.get('[data-testid="submit-btn"]')</code> · <code>cy.contains('button', 'Submit')</code></td></tr>
+  </table>
+  <div class="info"><strong>Cypress without plugins:</strong> QAKit's Cypress output uses native chains only (<code>cy.get</code>, <code>cy.contains</code>) — no <code>cypress-xpath</code> plugin required. If a candidate cannot be expressed natively in Cypress (e.g. an arbitrary XPath), the badge skips that row in Cypress mode.</div>
+
+  <h3>Right-click context menu</h3>
+  <p>You don't have to open the popup or activate the inspector to grab a locator. Right-click any element on the page and choose from the <strong>QAKit</strong> submenu:</p>
+  <ul>
+    <li><strong>⎘ Copy Best Test Locator</strong> — applies the same priority chain as the inspector and copies the strongest available locator for the clicked element</li>
+    <li><strong>⎘ Copy CSS Selector</strong> — copies a robust CSS selector</li>
+    <li><strong>⎘ Copy XPath</strong> — copies a robust XPath (uses <code>normalize-space()</code> for text-based locators)</li>
+    <li><strong>⎘ Copy Outer HTML</strong> — copies the element's full outer HTML</li>
+  </ul>
+  <p>The same submenu also offers quick-launch actions for Inspect, Spacing, Region / Full Page / Element screenshots (capturing the right-clicked element directly when available), Page Audit, Annotate, JSON Viewer, and Text Compare. When text is selected on the page, you can right-click it to send the selection straight into <strong>JSON Viewer</strong> or <strong>Text Compare</strong>.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ CAPTURE -->
+<div class="section" id="capture">
+  <h2><span class="h2-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg></span> Capture</h2>
+  <p class="h2-sub">Screenshot and annotation tools</p>
+
+  <div class="feat-grid">
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Annotate Page</div>
+      <p>Captures the visible page and opens it immediately in the <strong>Markup Editor</strong> — a full-screen annotation workspace. Add shapes, text, arrows, highlights, and numbered markers before saving as a PNG.</p>
+      <ul>
+        <li>Instantly captures the visible viewport</li>
+        <li>Opens the Markup Editor in a new tab</li>
+        <li>Full annotation toolkit (see below)</li>
+        <li>Save as PNG with a Save-As dialog</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3a2 2 0 0 0-2 2v2m18-2a2 2 0 0 0-2-2h-2M3 17v2a2 2 0 0 0 2 2h2m10 0h2a2 2 0 0 0 2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg></span> Region Screenshot</div>
+      <p>Capture a selected area of the page. Click and drag a rectangle over the area you want, release to capture. Result is copied to clipboard and a download toast appears.</p>
+      <ul>
+        <li>Click and drag to select area</li>
+        <li>Auto-copied to clipboard as PNG</li>
+        <li>Toast notification with ⬇ Download button</li>
+        <li>Keyboard shortcut: <kbd>⌘⇧Z</kbd> / <kbd>Ctrl⇧Z</kbd></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> Full Page Screenshot</div>
+      <p>Captures the entire page — not just the visible viewport — by auto-scrolling and stitching strips together. The final image is copied to clipboard and a download toast appears.</p>
+      <ul>
+        <li>Auto-scrolls the page silently</li>
+        <li>Stitches all strips into one PNG</li>
+        <li>Copied to clipboard automatically</li>
+        <li>Toast with ⬇ Download button showing final dimensions</li>
+        <li>Keyboard shortcut: <kbd>⌘⇧F</kbd> / <kbd>Ctrl⇧F</kbd></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="cyan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span> Element Screenshot</div>
+      <p>Click any element on the page to capture just that element as a PNG — no background, exact bounds. Useful for capturing components in isolation.</p>
+      <ul>
+        <li>Click to activate picker, then click any element</li>
+        <li>Captures element bounds precisely</li>
+        <li>Auto-copied to clipboard</li>
+        <li>Toast notification with ⬇ Download button</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip"><strong>Screenshot toast:</strong> All screenshot actions show a dark toast at the bottom of the page with three buttons: <strong>⬇ Save</strong> (always opens the OS file-picker Save-As dialog so you choose exactly where the PNG is saved), <strong>✎ Markup</strong> (opens the Markup Editor in a new tab), and <strong>✕</strong> (dismiss). The image is also copied to your clipboard automatically so you can paste it directly into documents or bug trackers. The toast auto-dismisses after 15 seconds.</div>
+  <div class="info"><strong>After a screenshot:</strong> QAKit closes while the capture runs. When you reopen it, you land on the Home screen — not inside any tool panel.</div>
+
+  <!-- Markup Editor sub-section -->
+  <h3><span class="h3-icon" data-tone="rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Markup Editor</h3>
+  <p>The Markup Editor opens in a full browser tab. It loads the screenshot you just captured and gives you a canvas-based annotation workspace. Use it to call out bugs, highlight UI issues, or build step-by-step repro screenshots before filing a ticket.</p>
+  <figure class="help-shot">
+    <img src="assets/help/markup-editor.webp" alt="QAKit Markup Editor showing annotation tools, zoom controls, numbered markers, rectangle, arrow, highlight, blur redaction, freehand pen, and text labels" width="943" height="676" loading="lazy" decoding="async">
+    <figcaption>Markup Editor with Select, Pen, Rect, Arrow, Highlight, Blur, Number markers (1–4), Text, and Crop tools.</figcaption>
+  </figure>
+
+  <h4>Annotation tools</h4>
+  <table>
+    <tr><th>Tool</th><th>What it does</th></tr>
+    <tr><td><strong>Pen</strong></td><td>Freehand drawing — drag to sketch freely on the image</td></tr>
+    <tr><td><strong>Rectangle</strong></td><td>Draw a outlined box — drag to define the region</td></tr>
+    <tr><td><strong>Arrow</strong></td><td>Draw a directional arrow — drag from tail to tip</td></tr>
+    <tr><td><strong>Highlight</strong></td><td>Semi-transparent colour overlay — drag like a marker pen</td></tr>
+    <tr><td><strong>Blur</strong></td><td>Gaussian blur (size 1–10) or mosaic pixelation (size 11–20) — drag a redaction region</td></tr>
+    <tr><td><strong>Number</strong></td><td>Drop a filled numbered circle; numbers auto-increment for step-by-step repros</td></tr>
+    <tr><td><strong>Text</strong></td><td>Click to place a text label, type your note, press Enter or click away to commit</td></tr>
+    <tr><td><strong>Select</strong></td><td>Click a shape to select it; drag to move, drag a handle to resize. Delete key removes it.</td></tr>
+    <tr><td><strong>Crop</strong></td><td>Drag a region to crop the image to those bounds</td></tr>
+  </table>
+
+  <h4>Toolbar actions</h4>
+  <ul>
+    <li><strong>Zoom controls (− / 100% / + / Fit)</strong> — zoom out, reset to 100% actual size, zoom in, or <strong>Fit</strong> the screenshot to the markup screen width</li>
+    <li><strong>Colour picker &amp; quick swatches</strong> — choose a custom colour or tap quick swatches (Red, Emerald, Blue, Amber, White, Ink); applies to all tools except Blur</li>
+    <li><strong>Size slider</strong> — adjusts stroke width or blur intensity; each tool remembers its own size</li>
+    <li><strong>↩ Undo / ↪ Redo</strong> — step backwards and forwards through the annotation history</li>
+    <li><strong>⎘ Copy</strong> — copies the fully annotated image to the clipboard as a PNG</li>
+    <li><strong>💾 Save</strong> — opens a Save-As dialog to download the annotated image as a PNG file</li>
+    <li><strong>✓ Done</strong> — closes the Markup Editor tab</li>
+  </ul>
+
+  <h4>Quick steps: Annotating a bug report</h4>
+  <ol class="steps">
+    <li>Trigger <strong>Annotate</strong> from Home, or take a <strong>Region</strong> / <strong>Full Page</strong> / <strong>Element</strong> screenshot and click <strong>✎ Markup</strong> on the toast.</li>
+    <li>Use <strong>Blur</strong> (<kbd>B</kbd>) first to redact emails, tokens, or PII (size 1–10 for Gaussian blur, 11–20 for pixelation).</li>
+    <li>Add <strong>Rectangle</strong> (<kbd>R</kbd>), <strong>Arrow</strong> (<kbd>A</kbd>), or <strong>Number</strong> (<kbd>N</kbd>) markers (auto-incrementing 1, 2, 3…) and <strong>Text</strong> (<kbd>T</kbd>) notes.</li>
+    <li>Click <strong>Copy</strong> to paste straight into Jira/Slack/GitHub, or <strong>Save</strong> (<kbd>Ctrl+S</kbd>) to download the final PNG.</li>
+  </ol>
+
+  <div class="tip"><strong>Blur for sensitive data:</strong> Use the Blur tool to redact passwords, PII, or internal references before sharing screenshots with external teams. Size 1–10 applies a soft Gaussian blur; size 11–20 pixelates the region for stronger redaction.</div>
+  <div class="tip"><strong>Number markers for repro steps:</strong> Switch to the Number tool and click once per step location. Numbers auto-increment from 1 so your repro steps are labelled in order. Use Undo to remove a misplaced marker.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ ANALYTICS -->
+<div class="section" id="analytics">
+  <h2><span class="h2-icon" data-tone="violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span> Analytics</h2>
+  <p class="h2-sub">Capture and inspect analytics events fired on the page</p>
+
+  <p>The Analytics panel captures data layer events, analytics calls, and WAE (Web Analytics Event) attribute clicks as they happen on the page. Events appear in a live feed as you browse.</p>
+
+  <figure class="help-shot">
+    <img src="assets/help/analytics.webp" alt="QAKit Analytics panel in Workspace showing search bar, All types and All platforms filters, All tabs toggle, an expanded GA4 begin_checkout event with syntax-highlighted JSON payload, plus WAE click and Adobe DataLayer events" width="1150" height="680" loading="lazy" decoding="async">
+    <figcaption>Analytics panel in Workspace with live filtering, All tabs scope toggle, and an expanded GA4 event payload.</figcaption>
+  </figure>
+
+  <h3>Capturing and inspecting events</h3>
+  <ol class="steps">
+    <li>Open the page you want to monitor — QAKit buffers analytics calls starting at page load, even before you open the panel.</li>
+    <li>Open <strong>Analytics</strong> from the popup Home screen or Workspace sidebar (in Workspace, select your target tab or check <strong>All tabs</strong>).</li>
+    <li>Interact with the page (click CTAs, navigate, add to cart) and watch events stream into the feed.</li>
+    <li>Filter by <strong>All types</strong>, <strong>All platforms</strong>, or type a multi-term query in the search box.</li>
+    <li>Click <strong>Expand</strong> on any event card to inspect its syntax-highlighted JSON payload, click <strong>Copy</strong> to copy it, or click <strong>Export JSON</strong> to save the full session log.</li>
+  </ol>
+
+  <h3>Supported platforms</h3>
+  <table>
+    <tr><th>Platform</th><th>What is captured</th></tr>
+    <tr><td>GTM / dataLayer</td><td>All <code>dataLayer.push()</code> calls</td></tr>
+    <tr><td>GA4 (gtag)</td><td>All <code>gtag('event', ...)</code> calls</td></tr>
+    <tr><td>Digital DataLayer (DDL)</td><td><code>digitalData</code> mutations and events</td></tr>
+    <tr><td>Adobe Analytics</td><td>Adobe launch and s.t() / s.tl() calls</td></tr>
+    <tr><td>Adobe DataLayer (ACDL)</td><td><code>adobeDataLayer</code> events (e.g. <code>cmp:show</code>, <code>cmp:click</code>) via the Adobe Client Data Layer</td></tr>
+    <tr><td>Tealium</td><td><code>utag.track()</code> and <code>utag.link()</code></td></tr>
+    <tr><td>Meta Pixel</td><td><code>fbq('track', ...)</code> calls</td></tr>
+    <tr><td>Floodlight / CM360</td><td>Floodlight tag fires</td></tr>
+    <tr><td>Segment</td><td><code>analytics.track()</code> calls</td></tr>
+    <tr><td>WAE attributes</td><td>Clicks on elements with <code>data-wae-*</code> attributes — controlled via Settings → Analytics DOM Events (<code>Clicks (incl. WAE)</code>)</td></tr>
+  </table>
+
+  <h3>DOM &amp; browser events</h3>
+  <p>In <strong>Settings → Analytics DOM Events</strong>, choose which browser/DOM event categories are captured alongside analytics providers: <em>Clicks (incl. WAE)</em>, <em>Navigation</em>, <em>Errors</em>, and <em>Session start</em> are enabled by default, while high-frequency <em>Keypress (keydown)</em>, <em>Scroll</em>, and <em>Visibility change</em> default to off. Changes take effect immediately without reloading the page.</p>
+
+  <h3>Searching events</h3>
+  <p>The search bar supports multi-criteria queries:</p>
+  <table>
+    <tr><th>Syntax</th><th>Behaviour</th><th>Example</th></tr>
+    <tr><td><code>term</code></td><td>Single term — match anywhere in the event</td><td><code>page_view</code></td></tr>
+    <tr><td><code>a, b</code></td><td>Comma or space separated = OR</td><td><code>wae, ddl</code></td></tr>
+    <tr><td><code>+term</code></td><td>Must include (AND mode)</td><td><code>+wae +click</code></td></tr>
+    <tr><td><code>-term</code></td><td>Must exclude</td><td><code>wae -test</code></td></tr>
+  </table>
+
+  <h3>Filtering</h3>
+  <ul>
+    <li><strong>Target tab &amp; All tabs toggle</strong> — in Workspace, Analytics scopes to the selected target tab by default (with <strong>All tabs</strong> unchecked). If no target page is selected and <strong>All tabs</strong> is off, Analytics prompts you to click <strong>Select target page</strong> or <strong>Show all tabs</strong>.</li>
+    <li><strong>Platform filter</strong> — show events from one platform only (GTM, GA4, DDL, etc.)</li>
+    <li><strong>Event type filter</strong> — narrow by event type (page_view, click, etc.)</li>
+    <li>Search and filter settings are persisted between popup opens</li>
+  </ul>
+
+  <h3>Event actions</h3>
+  <ul>
+    <li>Click <strong>Expand</strong> on any event card to see its full syntax-highlighted JSON payload (including parsed nested JSON) and click <strong>Copy</strong> to copy just that event's payload</li>
+    <li><strong>Export JSON</strong> — download all captured events as a JSON file</li>
+    <li><strong>Pause</strong> — stop capturing new events temporarily</li>
+    <li><strong>Clear Tab / Clear Log</strong> — clears only the selected target tab when scoped to one tab, or removes all captured events when viewing <strong>All tabs</strong></li>
+  </ul>
+
+  <div class="tip">Analytics capture starts the moment the page loads, before QAKit is opened. Events are buffered in the background so you never miss a page load event.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ NETWORK RULES -->
+<div class="section" id="rules">
+  <h2><span class="h2-icon" data-tone="slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span> Network Rules</h2>
+  <p class="h2-sub">Centralized HTTP rule management with import/export</p>
+
+<p>Network Rules is the unified management interface for all HTTP interception rules — URL rewrites, API mocking, header modification, User-Agent overrides, injected scripts, blocking, and delays — under one schema. Create, organize, filter, and bulk-manage rules, and import or export entire rule packs for team sharing.</p>
+  <p>On the popup Home screen, the <strong>NETWORK RULES</strong> section displays all 10 individual rule types as tiles. <strong>Redirect</strong>, <strong>Headers</strong>, and <strong>Block</strong> open quickly in the popup (with one-click templates), while the remaining 7 tiles open straight to their dedicated subpage in <strong>QAKit Workspace</strong>. Click <strong>Existing Rules</strong> (or <strong>Manage Existing Rules</strong>) to manage saved rules, <strong>Live Log ↗</strong> / <strong>Intercept Log ↗</strong> to inspect matched requests in real time, or <strong>Help ↗</strong> in any rule page header to open that rule's exact guide section in a new tab without losing unsaved changes.</p>
+
+  <h3>All 10 rule functionalities</h3>
+  <table>
+    <tr><th>Group</th><th>Rule Type</th><th>Summary</th></tr>
+    <tr><td>URL Rewrites</td><td><a href="#net-rules-redirect-request">Redirect Request</a></td><td>Reroute requests to another URL (with <code>$1</code>, <code>$2</code>) or serve a local mock file.</td></tr>
+    <tr><td>URL Rewrites</td><td><a href="#net-rules-replace-string">Replace String</a></td><td>Swap URL substrings (Find &amp; Replace) or rewrite via RE2 regex.</td></tr>
+    <tr><td>URL Rewrites</td><td><a href="#net-rules-query-params">Modify Query Params</a></td><td>Add, overwrite, remove, or strip all query parameters.</td></tr>
+    <tr><td>API Mocking</td><td><a href="#net-rules-modify-request">Modify Request</a></td><td>Override outgoing REST or GraphQL <code>POST</code>/<code>PUT</code>/<code>PATCH</code> bodies.</td></tr>
+    <tr><td>API Mocking</td><td><a href="#net-rules-modify-response">Modify Response</a></td><td>Replace or transform Fetch/XHR responses (static, dynamic JS, or offline).</td></tr>
+    <tr><td>Headers</td><td><a href="#net-rules-headers">Modify Headers</a></td><td>Set, append, or remove request and response HTTP headers.</td></tr>
+    <tr><td>Headers</td><td><a href="#net-rules-user-agent">User-Agent</a></td><td>Override the outgoing HTTP <code>User-Agent</code> request header.</td></tr>
+    <tr><td>Others</td><td><a href="#net-rules-scripts">Insert Scripts</a></td><td>Inject custom JS/CSS or load user-configured script/style URLs.</td></tr>
+    <tr><td>Others</td><td><a href="#net-rules-block">Block Request</a></td><td>Cancel matching requests before they leave the browser.</td></tr>
+    <tr><td>Others</td><td><a href="#net-rules-delay">Delay Network Requests</a></td><td>Throttle matching Fetch/XHR calls by <code>1–5,000</code> ms.</td></tr>
+  </table>
+
+  <h3>Creating a rule</h3>
+  <ol class="steps">
+    <li>On the popup Home screen, click one of the 10 tiles under <strong>Network Rules</strong>. <strong>Redirect</strong>, <strong>Headers</strong>, and <strong>Block</strong> open quickly in the popup; the other 7 rule types open directly in <strong>QAKit Workspace</strong>.</li>
+    <li>In the popup builder, switch between <strong>Modify Headers</strong>, <strong>Redirect</strong>, and <strong>Block</strong> — or click <strong>↗ Open in Workspace</strong> (transfers your current popup draft for Redirect, Headers, or Block) to configure any of the 10 rule types with presets, multiple conditions, and <strong>Test URL</strong>.</li>
+    <li>Fill in the URL/Host/Path pattern, operator, and destination, headers, mock payload, script, or delay value.</li>
+    <li>Optionally pick a <strong>group</strong> or adjust targeting filters under <strong>+ Targeting</strong> / <strong>Advanced options</strong>.</li>
+    <li>Click <strong>Save Rule</strong> (popup) or <strong>Save &amp; Enable Rule</strong> (Workspace); the new rule becomes active immediately.</li>
+    <li>Reload your test tab if needed (required for <strong>Insert Scripts</strong> and dynamic JS API rules) and click <strong>Intercept Log ↗</strong> to verify the match.</li>
+  </ol>
+  <div class="tip">Saved rules are shared immediately between the popup and Workspace. Use <strong>↻ Refresh</strong> in <strong>Manage Existing Rules</strong> to pull the latest hit counts from another view. When reading Network Rules docs, use the sub-navigation bar directly beneath the main pills to switch between Overview and all 10 rule guides.</div>
+
+  <h3>Match types explained</h3>
+  <table>
+    <tr><th>Match Type</th><th>How it matches</th><th>Example pattern</th></tr>
+    <tr><td><code>wildcard</code> <small>(Matches Wildcard)</small></td><td>Uses <code>*</code> to match any characters</td><td><code>*://*.example.com/api/*</code></td></tr>
+    <tr><td><code>contains</code> <small>(Contains)</small></td><td>Matches if the URL (or Host / Path) contains the substring anywhere</td><td><code>/api/v2/orders</code></td></tr>
+    <tr><td><code>exact</code> <small>(Equals)</small></td><td>Matches the exact full URL (or Host / Path) only</td><td><code>https://example.com/config.json</code></td></tr>
+    <tr><td><code>regex</code> <small>(Matches RegEx)</small></td><td>Matches using a regular expression</td><td><code>^https://api\.example\.com/users/\d+$</code></td></tr>
+  </table>
+  <p>On <strong>Modify Request</strong> and <strong>Modify Response</strong>, you can switch the match target between <strong>URL</strong> and <strong>Host</strong>. On the other 8 rule types (in Find &amp; Replace mode for Replace String), you can choose <strong>URL</strong>, <strong>Host</strong>, or <strong>Path</strong>.</p>
+
+  <h3>Rule properties</h3>
+  <table>
+    <tr><th>Property</th><th>Description</th></tr>
+    <tr><td>Name</td><td>Human-readable rule label</td></tr>
+    <tr><td>Type</td><td>Redirect Request, Replace String, Modify Query Params, Modify Request, Modify Response, Modify Headers, User-Agent, Insert Scripts, Block Request, or Delay Network Requests</td></tr>
+    <tr><td>Enabled</td><td>Toggle individual rules on/off (with On/Off switch per card)</td></tr>
+    <tr><td>Priority</td><td>Numeric order (higher executes first; default 100)</td></tr>
+    <tr><td>Group ID</td><td>Organize rules by group (e.g., "staging", "local-dev", "latency") with quick filter chips</td></tr>
+    <tr><td>Match Target &amp; Pattern</td><td>Full <strong>URL</strong>, <strong>Host</strong>, or <strong>Path</strong> (depending on rule type) with pattern string</td></tr>
+    <tr><td>Match Type</td><td><code>wildcard</code>, <code>contains</code>, <code>exact</code> (equals), or <code>regex</code></td></tr>
+    <tr><td>Targeting / Scope</td><td>Resource types, HTTP methods, initiator/excluded domains, or REST/GraphQL payload filters (varies by rule type)</td></tr>
+  </table>
+
+  <h3>Managing rules</h3>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-existing.webp" alt="QAKit Manage Existing Rules panel showing the sticky header with Intercept Log, Existing Rules, and Help links, search box, type filter, priority sort, Refresh / Pause All / Export / Import toolbar, bulk action bar, group filter chips, and saved rule cards with hit counts and On/Off toggles" width="1158" height="820" loading="lazy" decoding="async">
+    <figcaption>Manage Existing Rules in Workspace with search, type filter, group chips, bulk Enable/Disable/Delete, hit counts, and per-rule controls.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Filter by type &amp; group</strong> — use the <strong>All Types</strong> dropdown or click any group chip (e.g. <code>staging</code>, <code>local-dev</code>, <code>latency</code>) to narrow the list</li>
+    <li><strong>Search</strong> — filter rules by name, URL pattern, or group ID</li>
+    <li><strong>Sort</strong> — order by <strong>Priority ↑</strong>, <strong>Priority ↓</strong>, <strong>Name A-Z</strong>, or <strong>Name Z-A</strong></li>
+    <li><strong>Select All &amp; bulk actions</strong> — use the <strong>All</strong> checkbox (or individual checkboxes) to select visible rules, then bulk <strong>Enable</strong>, <strong>Disable</strong>, or <strong>Delete</strong>. Buttons disable automatically when not applicable to the current selection.</li>
+    <li><strong>Per-rule actions</strong> — toggle On/Off, click <strong>Edit</strong> (loads the rule inline into the builder), <strong>Duplicate</strong> (clones with a "(copy)" suffix), or <strong>Delete</strong></li>
+    <li><strong>Toolbar</strong> — <strong>↻ Refresh</strong> (reload hit counts), <strong>⏸ Pause All</strong> (temporarily disable all rules without deleting), <strong>⬇ Export</strong>, and <strong>⬆ Import</strong></li>
+  </ul>
+
+  <h3>Import &amp; Export</h3>
+  <ul>
+    <li><strong>Export pack</strong> — download all rules (or selected rules) as a <code>.json</code> file in the standard <code>qakit-unified-rules</code> format</li>
+    <li><strong>Import pack</strong> — load a rules pack from file; choose a strategy:
+      <ul>
+        <li><strong>Merge</strong> — add imported rules alongside existing rules</li>
+        <li><strong>Replace</strong> — overwrite all existing rules with imported ones</li>
+      </ul>
+    </li>
+    <li><strong>Dry run import</strong> — preview what will be imported without committing</li>
+  </ul>
+
+  <h3>Migration from legacy tools</h3>
+  <ul>
+    <li>The standalone <strong>Network Mock</strong> and <strong>Headers Modifier</strong> panels have been removed and consolidated into <strong>Network Rules</strong></li>
+    <li>Previously saved legacy rules migrate automatically into the "default" group with priority preserved</li>
+    <li>You can re-export and share the migrated rules immediately</li>
+  </ul>
+
+  <div class="tip"><strong>API access:</strong> For advanced users and automation, the unified rules API is exposed at <code>window.qakitUnifiedRulesApi</code>. See the GitHub repository for documentation.</div>
+  <div class="info">Block and redirect rules are applied by Chrome to matching requests. Redirects use the specified destination URL.</div>
+</div>
+
+<div class="section" id="net-rules-redirect-request" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span> Redirect Request</h2>
+<p><strong>Redirect Request</strong> reroutes matching HTTP(S) requests to another URL, or serves an uploaded local mock file for Fetch/XHR calls without contacting any server.</p>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-redirect.webp" alt="QAKit Redirect Request rule builder showing header Help link, Path match target, wildcard capture group $1, Another URL / Mock File toggle, Pattern / Host Swap, Preserve query, Auto-fix CORS, and an additional Host redirect condition" width="1158" height="642" loading="lazy" decoding="async">
+    <figcaption>Redirect Request rule builder with URL/Host/Path matching, Another URL or Mock File destinations, capture groups, and multiple conditions.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Match target</strong></td>
+      <td>Match against the full <code>URL</code> (default), the request <code>Host</code> (e.g. <code>api.example.com</code> or <code>localhost:3000</code>), or the request <code>Path</code> (e.g. <code>/api/v1/*</code> or <code>/assets/app.js</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Match operator</strong></td>
+      <td><code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code> (RE2-compatible).</td>
+    </tr>
+    <tr>
+      <td><strong>Destination type</strong></td>
+      <td>
+        <strong>Another URL:</strong> Redirects matching requests natively via Chrome's <code>declarativeNetRequest</code> across all selected resource types.<br>
+        <strong>Mock File:</strong> Upload a local file (max 512 KB, stored inside QAKit with no cloud upload) to serve matching <strong>Fetch/XHR</strong> requests directly without contacting the server.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>+ Add a new condition</strong></td>
+      <td>Add extra <code>match target</code> + <code>operator</code> + <code>pattern</code> → <code>destination</code> pairs inside the same rule. All conditions share the rule's priority, targeting filters, and options (or serve the rule's uploaded mock file in <strong>Mock File</strong> mode).</td>
+    </tr>
+  </table>
+  <h3>Dynamic path forwarding (<code>$1</code>, <code>$2</code>)</h3>
+  <p>When redirecting to <strong>Another URL</strong>, you can forward the <strong>dynamic path or filename</strong> from the original request instead of hardcoding a single static URL. QAKit numbers each matched wildcard (<code>*</code>) or regular-expression group (<code>(...)</code>) from left to right as <code>$1</code>, <code>$2</code>, <code>$3</code>, and so on.</p>
+  <ul>
+    <li><strong>Wildcard mode:</strong> The 1st <code>*</code> in your URL pattern becomes <code>$1</code>, the 2nd <code>*</code> becomes <code>$2</code>, etc.</li>
+    <li><strong>Regex mode:</strong> The 1st <code>(...)</code> capture group becomes <code>$1</code>, the 2nd <code>(...)</code> becomes <code>$2</code>, etc.</li>
+    <li><strong>Static URL:</strong> If your destination does not contain <code>$1</code>, <code>$2</code>, every matching request goes to that exact destination URL.</li>
+  </ul>
+  <div class="tip"><strong>Watch out for leading <code>*://</code>!</strong> If your pattern starts with <code>*://</code>, that first <code>*</code> captures the scheme (<code>http</code> or <code>https</code>) as <code>$1</code>, making the path <code>$2</code>. Use <code>https://api.example.com/v1/*</code> when you want the path to be <code>$1</code>.</div>
+  <table>
+    <tr><th>Scenario</th><th>Source Pattern (Mode)</th><th>Destination</th><th>Example Input → Output</th></tr>
+    <tr>
+      <td><strong>Forward API path to localhost</strong></td>
+      <td><code>https://api.example.com/v1/*</code><br>(<code>Wildcard</code>)</td>
+      <td><code>http://localhost:3000/v1/$1</code></td>
+      <td><code>https://api.example.com/v1/users/42</code><br><code>$1 = users/42</code><br>→ <code>http://localhost:3000/v1/users/42</code></td>
+    </tr>
+    <tr>
+      <td><strong>Multiple wildcards (subdomain + path)</strong></td>
+      <td><code>https://*.example.com/assets/*</code><br>(<code>Wildcard</code>)</td>
+      <td><code>http://localhost:5173/$1/$2</code></td>
+      <td><code>https://staging.example.com/assets/app.js</code><br><code>$1 = staging</code>, <code>$2 = app.js</code><br>→ <code>http://localhost:5173/staging/app.js</code></td>
+    </tr>
+    <tr>
+      <td><strong>Regex capture groups</strong></td>
+      <td><code>^https?://api\.example\.com/v(\d+)/(.*)$</code><br>(<code>Regular expression</code>)</td>
+      <td><code>http://localhost:4000/api/v$1/$2</code></td>
+      <td><code>https://api.example.com/v2/orders</code><br><code>$1 = 2</code>, <code>$2 = orders</code><br>→ <code>http://localhost:4000/api/v2/orders</code></td>
+    </tr>
+    <tr>
+      <td><strong>Host Swap (Map Remote)</strong></td>
+      <td><code>*://prod.example.com/*</code><br>(Mode: <code>Host Swap</code>)</td>
+      <td><code>https://staging.example.com</code></td>
+      <td><code>https://prod.example.com/checkout?step=2</code><br>→ <code>https://staging.example.com/checkout?step=2</code></td>
+    </tr>
+  </table>
+  <ul>
+    <li><strong>Preserve query:</strong> Keeps original <code>?key=value</code> query parameters when redirecting to a static URL or using Host Swap.</li>
+    <li><strong>Auto-fix CORS:</strong> Automatically injects permissive <code>Access-Control-Allow-Origin: *</code> and <code>Access-Control-Allow-Credentials: true</code> headers on the redirected destination so <code>https://</code> pages can fetch <code>http://localhost</code> without CORS errors.</li>
+    <li><strong>+ Targeting:</strong> Scope to specific resource types (XHR/Fetch, Script, CSS, Document, Image, WebSocket, etc.), <em>Request methods</em> (<code>GET</code>–<code>OPTIONS</code>), <em>Initiator domains</em>, or <em>Exclude request domains</em>.</li>
+    <li><strong>Test URL:</strong> Click <strong>Test URL</strong> in the workspace form to paste a sample URL and preview extracted <code>$1</code>/<code>$2</code> values, the final resolved URL, and redirect loop warnings before saving.</li>
+  </ul>
+</div>
+
+<div class="section" id="net-rules-replace-string" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span> Replace String</h2>
+<p><strong>Replace String</strong> supports two modes via the top-right toggle in the <strong>Replace</strong> section: <strong>Find &amp; Replace</strong> (simple substring replacement anywhere in a URL) and <strong>Regex Rewrite</strong> (full-URL RE2 regular expressions with <code>$1</code>, <code>$2</code> capture groups). Use the <strong>Presets</strong> bar or <strong>Test URL</strong> sandbox to verify the resolved URL and check for redirect loop warnings before saving.</p>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-replace-string.webp" alt="QAKit Replace String rule builder showing header Help link, Find &amp; Replace / Regex Rewrite toggle, optional URL/Host/Path filter, Replace and With inputs, an additional Path-scoped condition row, presets, Targeting, and Test URL controls" width="1158" height="639" loading="lazy" decoding="async">
+    <figcaption>Replace String rule builder in Find &amp; Replace mode with optional global matching, URL/Host/Path filters, and multiple conditions.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Mode</strong></td>
+      <td>
+        <strong>Find &amp; Replace (default):</strong> Replaces a literal substring (<strong>Replace</strong> → <strong>With</strong>) across matching URLs—ideal for swapping hostnames, API versions, or query values without writing regex.<br>
+        <strong>Regex Rewrite:</strong> Matches the full URL with an RE2 regular expression and rewrites using <code>$1</code>, <code>$2</code> capture groups.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td><em>Find &amp; Replace mode.</em> Optionally narrow the rule by <code>URL</code>, <code>Host</code>, or <code>Path</code> with <code>Contains</code>, <code>Equals</code>, <code>Matches (Wildcard)</code>, or <code>Matches (RegEx)</code>. <strong>Leave the pattern empty</strong> to apply <strong>Replace</strong>/<strong>With</strong> globally across all matching resource types.</td>
+    </tr>
+    <tr>
+      <td><strong>Replace / With</strong></td>
+      <td><em>Find &amp; Replace mode.</em> Enter the exact text to find in <strong>Replace</strong> (e.g. <code>prod.example.com</code> or <code>/v1/</code>) and the replacement text in <strong>With</strong> (e.g. <code>localhost:3000</code> or <code>/v2/</code>). Leave <strong>With</strong> empty to remove the substring.</td>
+    </tr>
+    <tr>
+      <td><strong>+ Add a new condition</strong></td>
+      <td><em>Find &amp; Replace mode.</em> Add extra <code>match target</code> + <code>operator</code> + optional filter + <code>Replace</code> → <code>With</code> pairs inside the same rule.</td>
+    </tr>
+  </table>
+  <table>
+    <tr><th>Scenario</th><th>Mode &amp; Filter</th><th>Replace → With</th><th>Example Input → Output</th></tr>
+    <tr>
+      <td><strong>Swap host globally</strong></td>
+      <td><code>Find &amp; Replace</code><br><em>(empty pattern)</em></td>
+      <td><code>prod.example.com</code> → <code>localhost:3000</code></td>
+      <td><code>https://prod.example.com/api/me</code><br>→ <code>https://localhost:3000/api/me</code></td>
+    </tr>
+    <tr>
+      <td><strong>Upgrade API version on a path</strong></td>
+      <td><code>Find &amp; Replace</code><br><code>Path Contains /api/</code></td>
+      <td><code>/v1/</code> → <code>/v2/</code></td>
+      <td><code>https://app.example.com/api/v1/orders</code><br>→ <code>https://app.example.com/api/v2/orders</code></td>
+    </tr>
+    <tr>
+      <td><strong>Regex capture rewrite</strong></td>
+      <td><code>Regex Rewrite</code><br><code>^https://api\.example\.com/v1/(.*)$</code></td>
+      <td><code>https://api.example.com/v2/$1</code></td>
+      <td><code>https://api.example.com/v1/orders?limit=10</code><br>→ <code>https://api.example.com/v2/orders?limit=10</code></td>
+    </tr>
+    <tr>
+      <td><strong>Load unminified script</strong></td>
+      <td><code>Regex Rewrite</code><br><code>^(https://cdn\.example\.com/.*)\.min\.js$</code></td>
+      <td><code>$1.js</code></td>
+      <td><code>https://cdn.example.com/app.min.js</code><br>→ <code>https://cdn.example.com/app.js</code></td>
+    </tr>
+  </table>
+</div>
+
+<div class="section" id="net-rules-query-params" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Modify Query Params</h2>
+<p><strong>Modify Query Params</strong> adds, overwrites, removes, or strips all URL query parameters natively via Chrome's <code>declarativeNetRequest</code> without rewriting the rest of the URL.</p>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-query-params.webp" alt="QAKit Modify Query Params rule builder showing header Help link, Add or replace, Remove, Remove all preset, multiple modifications (+ Add Modification), additional Path condition (+ Add a new condition), URL/Host/Path match target, and Test URL controls" width="1158" height="735" loading="lazy" decoding="async">
+    <figcaption>Modify Query Params rule builder with multiple modifications, Remove all support, optional URL/Host/Path filters, and extra conditions.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Action</strong></td>
+      <td>
+        <strong>Add or replace:</strong> Adds a query parameter or overwrites its value if it already exists.<br>
+        <strong>Remove:</strong> Deletes a single named query parameter (e.g. <code>utm_source</code>).<br>
+        <strong>Remove all:</strong> Strips the entire query string from matching URLs (if combined with <em>Add or replace</em> modifications in the same condition, keeps only those newly added parameters).
+      </td>
+    </tr>
+    <tr>
+      <td><strong>+ Add Modification</strong></td>
+      <td>Stack multiple <code>Add or replace</code>, <code>Remove</code>, or <code>Remove all</code> operations under the same source condition—for example, adding <code>debug=1</code> while removing <code>utm_source</code> in one rule.</td>
+    </tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td>Filter by <code>URL</code>, <code>Host</code>, or <code>Path</code> using <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code>. <strong>Leave the pattern empty</strong> to apply to all matching resource types.</td>
+    </tr>
+    <tr>
+      <td><strong>+ Add a new condition</strong></td>
+      <td>Add extra <code>match target</code> + <code>operator</code> + optional pattern + parameter modification rows inside the same rule.</td>
+    </tr>
+  </table>
+  <table>
+    <tr><th>Scenario</th><th>Filter</th><th>Modifications</th><th>Example Input → Output</th></tr>
+    <tr>
+      <td><strong>Add or overwrite a flag</strong></td>
+      <td><code>URL *://*.example.com/*</code></td>
+      <td><code>Add or replace</code> <code>debug</code>=<code>1</code></td>
+      <td><code>https://app.example.com/home?tab=feed</code><br>→ <code>https://app.example.com/home?tab=feed&amp;debug=1</code></td>
+    </tr>
+    <tr>
+      <td><strong>Add &amp; remove in one rule</strong></td>
+      <td><code>Path Contains /api/</code></td>
+      <td><code>Add</code> <code>debug</code>=<code>1</code> + <code>Remove</code> <code>utm_source</code></td>
+      <td><code>https://example.com/api/search?utm_source=ad&amp;q=qa</code><br>→ <code>https://example.com/api/search?q=qa&amp;debug=1</code></td>
+    </tr>
+    <tr>
+      <td><strong>Strip all query params</strong></td>
+      <td><code>Path Equals /clean-url</code></td>
+      <td><code>Remove all</code></td>
+      <td><code>https://example.com/clean-url?a=1&amp;b=2</code><br>→ <code>https://example.com/clean-url</code></td>
+    </tr>
+  </table>
+</div>
+
+<div class="section" id="net-rules-modify-request" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg></span> Modify Request</h2>
+<p>Overrides or transforms the outgoing payload sent with matching <strong><code>POST</code>, <code>PUT</code>, or <code>PATCH</code></strong> Fetch and XMLHttpRequest calls. Supports <strong>REST API</strong> and <strong>GraphQL API</strong> resource types, <strong>URL</strong> or <strong>Host</strong> matching, a <strong>GraphQL Operation</strong> payload filter, and either <strong>Static Data</strong> or <strong>Dynamic (JavaScript)</strong> mode.</p>
+  <div class="warn"><strong>Dynamic (JavaScript) requirement:</strong> Dynamic rules run via Chrome's <code>userScripts</code> permission (the same permission used by Insert Scripts). Make sure <strong>Allow User Scripts</strong> is enabled on QAKit's details page in <code>chrome://extensions</code>, and <strong>reload matching tabs</strong> after saving a dynamic rule so the updated script takes effect.</div>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-modify-request.webp" alt="QAKit Modify Request rule builder showing header Help link, GraphQL Operation preset, Static Data / Dynamic (JavaScript) toggle, formatted JSON body editor with Copy / Format / Expand controls, URL/Host match target, and GraphQL payload filter" width="1158" height="734" loading="lazy" decoding="async">
+    <figcaption>Modify Request rule builder with GraphQL Operation preset, request payload filter, Static/Dynamic mode toggle, and editor toolbar.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Resource Type</strong></td>
+      <td><code>REST API</code> (default) or <code>GraphQL API</code>. Selecting <code>GraphQL API</code> reveals the <strong>GraphQL Operation (Request Payload Filter)</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td>Match against the full <code>URL</code> or the request <code>Host</code> (e.g. <code>api.example.com</code> or <code>localhost:3000</code>; when no port is specified in the pattern, hostnames also match non-default ports). Operators: <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>GraphQL Operation (Request Payload Filter)</strong></td>
+      <td><em>GraphQL API only.</em> Enter a payload <strong>Key</strong> (e.g. <code>operationName</code> or dot notation like <code>variables.id</code>), operator, and <strong>Value</strong> (e.g. <code>updateUser</code>). Supports single JSON objects and batched GraphQL arrays on <code>POST</code>/<code>PUT</code>/<code>PATCH</code> requests (falls back to URL query parameters if the request body is empty). Click <strong>Reset</strong> to clear the filter.</td>
+    </tr>
+    <tr>
+      <td><strong>Body Mode</strong></td>
+      <td>
+        <strong>Static Data:</strong> Replaces the entire outgoing request body with the exact text entered (e.g. <code>{"testMode":true,"coupon":"QA50"}</code>).<br>
+        <strong>Dynamic (JavaScript):</strong> Transforms the outgoing body using a synchronous <code>modifyRequestBody(args)</code> function.
+      </td>
+    </tr>
+  </table>
+  <p><strong>Dynamic (JavaScript) — <code>modifyRequestBody(args)</code> parameters:</strong></p>
+  <table>
+    <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+    <tr><td><code>method</code></td><td><code>string</code></td><td>Uppercase HTTP method (<code>POST</code>, <code>PUT</code>, or <code>PATCH</code>).</td></tr>
+    <tr><td><code>url</code></td><td><code>string</code></td><td>Full resolved URL of the outgoing request.</td></tr>
+    <tr><td><code>body</code></td><td><code>string</code></td><td>Original outgoing request body as a raw string.</td></tr>
+    <tr><td><code>bodyAsJson</code></td><td><code>object | undefined</code></td><td>Original request body parsed as JSON, or <code>undefined</code> if not valid JSON.</td></tr>
+  </table>
+  <p>Return either a <strong>string</strong> or a <strong>JSON object/array</strong> (automatically serialized with <code>JSON.stringify</code>). Returning <code>undefined</code> leaves the request body unchanged. Only the highest-priority matching Modify Request rule runs for a given request.</p>
+  <pre class="help-code"><code>// Add a field to a JSON POST payload
+function modifyRequestBody(args) {
+  const { method, body, bodyAsJson } = args;
+  if (method === "POST" &amp;&amp; bodyAsJson) {
+    return { ...bodyAsJson, testMode: true };
+  }
+  return body;
+}</code></pre>
+</div>
+
+<div class="section" id="net-rules-modify-response" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> Modify Response</h2>
+<p>Replaces or transforms the response returned by matching Fetch and XMLHttpRequest calls (for XHR, applies to default, <code>text</code>, and <code>json</code> response types; skips status <code>0</code>, <code>204</code>, <code>205</code>, and <code>304</code> responses). Both editors include <strong>Copy</strong>, <strong>{ } Format</strong>, <strong>Expand / Collapse</strong>, and a live character counter.</p>
+  <div class="warn"><strong>Dynamic (JavaScript) requirement:</strong> Dynamic rules run via Chrome's <code>userScripts</code> permission. Enable <strong>Allow User Scripts</strong> on QAKit's details page in <code>chrome://extensions</code>, and <strong>reload matching tabs</strong> after saving a dynamic rule.</div>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-modify-response.webp" alt="QAKit Modify Response rule builder showing header Help link, Dynamic (JavaScript) modifyResponse(args) template, Copy / Format / Expand editor toolbar, status code, content type, offline short-circuit toggle, REST/GraphQL selector, and URL/Host match target" width="1158" height="766" loading="lazy" decoding="async">
+    <figcaption>Modify Response rule builder in Dynamic (JavaScript) mode with status code, content type, REST/GraphQL toggle, and offline short-circuiting.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Resource Type</strong></td>
+      <td><code>REST API</code> (default) or <code>GraphQL API</code>. Selecting <code>GraphQL API</code> reveals the <strong>GraphQL Operation (Request Payload Filter)</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td>Match against the full <code>URL</code> or the request <code>Host</code> (e.g. <code>api.example.com</code> or <code>localhost:3000</code>). Operators: <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>GraphQL Operation (Request Payload Filter)</strong></td>
+      <td><em>GraphQL API only.</em> Match a specific query or mutation using <strong>Key</strong> (e.g. <code>operationName</code> or <code>variables.id</code>), operator, and <strong>Value</strong> (e.g. <code>getUsers</code>). Supports single JSON objects, batched GraphQL arrays, and GET query parameters. Click <strong>Reset</strong> to clear the filter.</td>
+    </tr>
+    <tr>
+      <td><strong>Response status (optional)</strong></td>
+      <td>Integer status code from <code>200</code> to <code>599</code> (e.g. <code>500</code> or <code>401</code> to simulate errors). Leave empty to keep the original status code.</td>
+    </tr>
+    <tr>
+      <td><strong>Content type</strong></td>
+      <td>Overrides the response <code>Content-Type</code> header (defaults to <code>application/json</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Response Body Mode</strong></td>
+      <td>
+        <strong>Static Data:</strong> Replaces the response body with the exact text entered (e.g. <code>{"role":"admin","verified":true}</code>).<br>
+        <strong>Dynamic (JavaScript):</strong> Transforms the response using a <code>modifyResponse(args)</code> function.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Serve this response body without making a call to the server</strong></td>
+      <td>Short-circuits the request locally without hitting the backend. Works with both <strong>Static Data</strong> and <strong>Dynamic (JavaScript)</strong> modes and still respects <strong>GraphQL Operation</strong> filters.</td>
+    </tr>
+  </table>
+  <p><strong>Dynamic (JavaScript) — <code>modifyResponse(args)</code> parameters:</strong></p>
+  <table>
+    <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+    <tr><td><code>method</code></td><td><code>string</code></td><td>Uppercase HTTP method (e.g. <code>GET</code>, <code>POST</code>).</td></tr>
+    <tr><td><code>url</code></td><td><code>string</code></td><td>Full resolved URL of the intercepted request.</td></tr>
+    <tr><td><code>response</code></td><td><code>string</code></td><td>Original response body as a string (<code>""</code> when serving locally).</td></tr>
+    <tr><td><code>responseType</code></td><td><code>string</code></td><td>Detected format (<code>"json"</code> or <code>"text"</code> for Fetch; <code>xhr.responseType</code> for XHR).</td></tr>
+    <tr><td><code>requestHeaders</code></td><td><code>object</code></td><td>Key/value map of outgoing request headers sent with the call.</td></tr>
+    <tr><td><code>requestData</code></td><td><code>any</code></td><td>Outgoing request payload parsed as JSON when valid, otherwise the raw string or <code>undefined</code>.</td></tr>
+    <tr><td><code>responseJSON</code></td><td><code>object | undefined</code></td><td>Original response body parsed as JSON, or <code>undefined</code> if not valid JSON.</td></tr>
+  </table>
+  <p>Return either a <strong>string</strong> or a <strong>JSON object/array</strong> (automatically serialized). Returning <code>undefined</code> keeps the current response unchanged. On <strong>Fetch</strong>, <code>async function modifyResponse(args)</code> is supported; on <strong>XMLHttpRequest</strong>, return synchronously (returning a Promise logs a warning and leaves the response unchanged).</p>
+  <pre class="help-code"><code>// Enrich a JSON API response dynamically
+function modifyResponse(args) {
+  const { method, url, response, responseType, requestHeaders, requestData, responseJSON } = args;
+  if (responseJSON) {
+    return { ...responseJSON, modifiedByQAKit: true, method };
+  }
+  return response;
+}</code></pre>
+  <div class="info"><strong>Multiple matching rules:</strong> Matching Modify Response rules are sorted by priority (highest first) and applied sequentially in that order. For local short-circuiting, the highest-priority rule with <em>Serve without contacting the server</em> checked wins.</div>
+</div>
+
+<div class="section" id="net-rules-headers" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg></span> Modify Headers</h2>
+<p>Sets, appends, or removes HTTP headers on requests, responses, or both. Starts with a simple single-header form and expands via <strong>+ More headers &amp; conditions</strong> for advanced multi-header rules.</p>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-headers.webp" alt="QAKit Modify Headers simple default rule builder showing header Help link, Add Bearer Auth, Allow CORS, Disable Cache, and Remove CSP presets, Header fields, collapsed + More headers &amp; conditions toggle, URL/Host/Path match target, and Test URL controls" width="1158" height="636" loading="lazy" decoding="async">
+    <figcaption>Modify Headers simple default view with presets, single-header controls, and the expandable + More headers &amp; conditions toggle.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Presets</strong></td>
+      <td><code>Add Bearer Auth</code>, <code>Allow CORS (*)</code>, <code>Disable Cache</code>, <code>Remove CSP</code></td>
+    </tr>
+    <tr>
+      <td><strong>Simple fields</strong></td>
+      <td><code>Header name</code>, <code>Header value</code> (hidden for <em>Remove</em>), <code>Operation</code> (<code>Set</code> / <code>Add</code> / <code>Remove</code>), <code>Apply to</code> (<code>Request</code> / <code>Response</code> / <code>Both</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td><code>URL</code>, <code>Host</code>, or <code>Path</code> with <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code> (leave pattern empty to apply to all URLs)</td>
+    </tr>
+    <tr>
+      <td><strong>Advanced (+ More headers &amp; conditions)</strong></td>
+      <td>Tabbed <strong>Request Headers</strong> &amp; <strong>Response Headers</strong> editors with quick <em>+ Add</em> / <em>− Remove</em> / <em>✎ Override</em> buttons, plus <strong>+ Add a new condition</strong> for extra URL/Host/Path conditions</td>
+    </tr>
+  </table>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-headers-advanced.webp" alt="QAKit Modify Headers expanded advanced drawer showing header Help link, Request Headers and Response Headers tabs, count badges, quick Add/Remove/Override buttons, DevTools note, and an additional Host condition row" width="1158" height="914" loading="lazy" decoding="async">
+    <figcaption>Modify Headers expanded advanced view with tabbed Request/Response header editors, quick action buttons, and extra URL/Host/Path conditions.</figcaption>
+  </figure>
+  <div class="info"><strong>Modify Headers browser notes:</strong> Chrome's <code>declarativeNetRequest</code> only allows <code>append</code> on specific standard multi-value request headers (such as <code>Accept</code>, <code>Cache-Control</code>, and <code>Cookie</code>); for custom request headers, <em>Add</em> automatically uses <code>set</code> (create or overwrite). Response header edits take effect at runtime (visible to <code>fetch()</code> / <code>response.headers</code>), though Chrome DevTools Network previews may display pre-modified headers.</div>
+</div>
+
+<div class="section" id="net-rules-user-agent" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span> User-Agent</h2>
+<p>Overrides the HTTP <code>User-Agent</code> request header to emulate another browser, device, or custom user-agent string.</p>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-user-agent.webp" alt="QAKit User-Agent rule builder showing header Help link, Browser mode, Microsoft Edge preset, Host match target, additional Path wildcard condition, and expanded + Targeting drawer with Resource Type and HTTP Method (POST) chips" width="1158" height="874" loading="lazy" decoding="async">
+    <figcaption>User-Agent rule builder with device/browser presets, URL/Host/Path targeting, HTTP Method filters, and multiple conditions.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td><code>URL</code>, <code>Host</code>, or <code>Path</code> with <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code> (leave pattern empty to apply to all URLs)</td>
+    </tr>
+    <tr>
+      <td><strong>User-Agent type</strong></td>
+      <td><code>Device</code>, <code>Browser</code>, or <code>Custom</code></td>
+    </tr>
+    <tr>
+      <td><strong>Presets</strong></td>
+      <td>Choose from 9 Devices (<em>Android Phone/Tablet</em>, <em>Apple iPhone/iPad</em>, <em>Windows Phone/Tablet</em>, <em>BlackBerry Phone/Tablet</em>, <em>Symbian Phone</em>) and 10 Browsers (<em>Chrome</em> &amp; <em>Firefox</em> on Windows/Macintosh/Linux, <em>Safari</em>, <em>Internet Explorer 11</em>, <em>Microsoft Edge</em>, <em>Opera 68</em>)</td>
+    </tr>
+    <tr>
+      <td><strong>+ Targeting</strong></td>
+      <td>Scope by resource types, HTTP <em>Methods</em> (<code>GET</code>–<code>OPTIONS</code>), initiator domains, or excluded domains</td>
+    </tr>
+    <tr>
+      <td><strong>+ Add a new condition</strong></td>
+      <td>Apply the same <code>User-Agent</code> header across multiple URL/Host/Path conditions</td>
+    </tr>
+  </table>
+  <div class="info"><strong>Header-only scope:</strong> QAKit overrides the outgoing HTTP <code>User-Agent</code> request header natively via Chrome's <code>declarativeNetRequest</code> (no extra script permissions required). Client-side <code>navigator.userAgent</code> and User-Agent Client Hints headers are not modified.</div>
+</div>
+
+<div class="section" id="net-rules-scripts" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Insert Scripts</h2>
+<p>Runs custom JavaScript or CSS, or loads a trusted HTTP(S) / relative script or stylesheet URL, on matching web pages (HTML documents).</p>
+  <div class="warn"><strong>Insert Scripts permission note:</strong> Requires Chrome's <strong>Allow User Scripts</strong> toggle on QAKit's details page in <code>chrome://extensions</code>. Scripts inject into matching HTML documents in the page's MAIN world, and URL sources obey page CSP and mixed-content policies.</div>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-scripts.webp" alt="QAKit Insert Scripts rule builder showing header Help link, presets, Language / Code source / Insert timing selectors, Copy / Pretty print / Expand / Remove toolbar, Path Contains match filter, Test URL, and character count" width="1158" height="858" loading="lazy" decoding="async">
+    <figcaption>Insert Scripts rule builder with ordered JS/CSS blocks, URL or custom code sources, and URL/Host/Path matching.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td><code>URL</code>, <code>Host</code>, or <code>Path</code> with <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code>. Chrome match patterns (e.g. <code>*://example.com/*</code>) match natively; other patterns and empty global rules evaluate at runtime before executing your code.</td>
+    </tr>
+    <tr>
+      <td><strong>Script / style block</strong></td>
+      <td>Choose <strong>Language</strong> (<code>JavaScript</code> / <code>CSS</code>), <strong>Code source</strong> (<code>Custom code</code> / <code>URL</code>), and <strong>Insert</strong> timing (<code>After page load</code> / <code>As soon as possible</code>). Includes <strong>Copy code</strong>, <strong>Pretty print</strong>, <strong>Expand / Collapse</strong>, <strong>Remove</strong>, and live character count.</td>
+    </tr>
+    <tr>
+      <td><strong>+ Insert custom script</strong></td>
+      <td>Stack multiple blocks executed serially in order within each insertion phase; paste raw code without <code>&lt;script&gt;</code>/<code>&lt;style&gt;</code> tags.</td>
+    </tr>
+  </table>
+</div>
+
+<div class="section" id="net-rules-block" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></span> Block Request</h2>
+<p>Blocks matching requests immediately before they leave the browser — great for blocking analytics, ad scripts, or simulating failed endpoints.</p>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-block.webp" alt="QAKit Block Request rule builder showing header Help link, presets, Host Contains match filter, expanded Targeting with resource types and GET request method filter, Test URL preview matching a sample URL, an additional Path block condition, and the live summary line" width="1158" height="780" loading="lazy" decoding="async">
+    <figcaption>Block Request rule builder with URL/Host/Path matching, additional block conditions, + Targeting filters (resource types and request methods), and Test URL preview.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td>Choose <code>URL</code>, <code>Host</code>, or <code>Path</code> with <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code> (e.g. Host <code>analytics.example.com</code> or Path <code>/tracking/*</code>). A pattern is required to avoid accidentally blocking all sites.</td>
+    </tr>
+    <tr>
+      <td><strong>+ Add a new condition</strong></td>
+      <td>Stack additional URL/Host/Path block patterns under one rule (all evaluated via Chrome DNR).</td>
+    </tr>
+    <tr>
+      <td><strong>+ Targeting &amp; extras</strong></td>
+      <td>Scope by resource type, <em>Request methods</em> (<code>GET</code>, <code>POST</code>, etc.), initiator domains, or excluded domains. Includes quick presets (<em>Block Analytics</em>, <em>Block Ad Scripts</em>, <em>Block Images</em>) and <strong>Test URL</strong> preview.</td>
+    </tr>
+  </table>
+</div>
+
+<div class="section" id="net-rules-delay" data-parent-section="rules">
+  <h2><span class="h2-icon" data-tone="amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> Delay Network Requests</h2>
+<p>Adds an artificial delay before matching Fetch/XHR calls are sent so you can test loading spinners, skeletons, timeouts, and race conditions.</p>
+  <figure class="help-shot">
+    <img src="assets/help/net-rules-delay.webp" alt="QAKit Delay Network Requests rule builder showing header Help link, presets, REST API / GraphQL API toggle, Host Contains match filter, expanded Targeting with GET and POST request methods, Test URL preview, 1500 ms delay, an additional Path condition with an 800 ms delay, and the live summary line" width="1158" height="727" loading="lazy" decoding="async">
+    <figcaption>Delay Network Requests rule builder with REST/GraphQL filtering, URL/Host/Path matching, request method targeting, and per-condition delays (Fetch/XHR, capped at 5,000 ms).</figcaption>
+  </figure>
+  <table>
+    <tr><th>Field</th><th>Description &amp; Examples</th></tr>
+    <tr>
+      <td><strong>Match target &amp; operator</strong></td>
+      <td>Choose <code>URL</code>, <code>Host</code>, or <code>Path</code> with <code>Matches (Wildcard)</code>, <code>Contains</code>, <code>Equals</code>, or <code>Matches (RegEx)</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>REST API / GraphQL API</strong></td>
+      <td>Switch to <em>GraphQL API</em> to filter delays by request payload (e.g. <code>operationName Equals SlowOrders</code>, dot notation, batched arrays, or GET query params).</td>
+    </tr>
+    <tr>
+      <td><strong>+ Targeting (Methods)</strong></td>
+      <td>Narrow delays to specific HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code>, <code>OPTIONS</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Delay (milliseconds)</strong></td>
+      <td><code>1–5,000</code> ms (combined matching delays are capped at <code>5,000</code> ms). Use <strong>+ Add a new condition</strong> to bundle extra URL/Host/Path patterns with their own delay durations under one rule.</td>
+    </tr>
+  </table>
+  <div class="info"><strong>Browser note:</strong> Chrome's declarativeNetRequest API does not provide a delay action, so delays run in the page's Fetch/XHR interceptor (including cancellation via <code>xhr.abort()</code>) and are recorded in the Intercept Log. Static assets (JS/CSS/images) are not delayed. Includes quick presets (<em>Slow 3G (1.5s)</em>, <em>Timeout Stress (5s)</em>) and <strong>Test URL</strong> preview.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ INTERCEPT LOG -->
+<div class="section" id="intercept-log">
+  <h2><span class="h2-icon" data-tone="cyan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h14"/><path d="M18 14v6"/><path d="M15 17l3 3 3-3"/></svg></span> Network Intercept Log</h2>
+  <p class="h2-sub">Live stream of matched network rules and request outcomes</p>
+
+  <p>The unified <strong>Intercept Log</strong> shows every request matched by your Network Rules in real time — including redirects, string replacements, query param changes, modified headers, User-Agent overrides, request/response body edits, delays, blocked requests, and injected scripts.</p>
+
+  <figure class="help-shot">
+    <img src="assets/help/intercept-log.webp" alt="QAKit Network Intercept Log showing Live/Export/Clear controls, search bar, All Rule Types dropdown, outcome filter pills, live matched request stream, and right-hand detail inspector open to the Changes tab with Before and After JSON" width="1158" height="740" loading="lazy" decoding="async">
+    <figcaption>Network Intercept Log showing outcome pills, matched requests, and the detail inspector (Overview, Changes, and Payload tabs).</figcaption>
+  </figure>
+
+  <h3>Opening &amp; using the Intercept Log</h3>
+  <ol class="steps">
+    <li>Open <strong>Intercept Log</strong> from the <strong>QAKit Workspace</strong> sidebar, click <strong>Intercept Log ↗</strong> in any Network Rules subpage header, or click <strong>Live Log ↗</strong> inside the popup Network Rules panel.</li>
+    <li>Trigger matching traffic on your test page (or reload the page). Entries stream in live as rules fire.</li>
+    <li>Click an outcome pill (<strong>All</strong>, <strong>Mocked</strong>, <strong>Modified</strong>, <strong>Redirected</strong>, <strong>Blocked</strong>, <strong>Delayed</strong>, <strong>Scripts</strong>) or pick a type from <strong>All Rule Types (11)</strong> to narrow the list.</li>
+    <li>Click any row to open the right-hand detail pane and switch between <strong>Overview</strong>, <strong>Changes</strong> (before/after diff), and <strong>Payload</strong> (with <strong>Copy</strong> and <strong>Open in JSON Viewer ↗</strong>).</li>
+    <li>Use <strong>Edit Rule ↗</strong> or <strong>Disable Rule</strong> right inside the detail pane to tune or stop a rule without losing your place.</li>
+  </ol>
+
+  <h3>Controls &amp; filtering</h3>
+  <ul>
+    <li><strong>● Live / Pause</strong> — pause or resume capturing new log entries without disabling your rules</li>
+    <li><strong>Target Tab Only</strong> — filter the stream to the selected Workspace target tab when needed</li>
+    <li><strong>Search</strong> — filter entries by URL, rule name, HTTP method, summary, or status code</li>
+    <li><strong>Outcome pills &amp; rule type filter</strong> — filter by outcome category or narrow to one of the 11 rule types (including legacy Mock Response rules)</li>
+    <li><strong>⬇ Export / Clear</strong> — download captured log entries or clear the log</li>
+  </ul>
+
+  <div class="info"><strong>Local attribution:</strong> QAKit uses Chrome's <code>declarativeNetRequestFeedback</code> permission to attribute matched DNR rules locally and update rule hit counts. No matched request data leaves your browser.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ PAGE AUDIT -->
+<div class="section" id="audit">
+  <h2><span class="h2-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> Page Audit</h2>
+  <p class="h2-sub">Automated quality checks for links, images, spelling, performance, security and accessibility</p>
+
+  <p>Page Audit runs a comprehensive scan of the current page and scores it across three dimensions: Performance, Security, and Accessibility. The results are shown in a dashboard with an overall grade and clickable per-category scores.</p>
+
+  <h3>Running an audit</h3>
+  <ol class="steps">
+    <li>Navigate to the page you want to audit</li>
+    <li>Open QAKit and tap the <strong>Page Audit</strong> tile (or open <strong>Page Audit</strong> in Workspace)</li>
+    <li>Click <strong>▶ Run</strong> (labelled <strong>Run Audit</strong> in Workspace)</li>
+    <li>Wait for the scan to complete (typically 5–30 seconds)</li>
+    <li>Review the <strong>Overview</strong> dashboard, then click into <strong>Perf</strong>, <strong>Security</strong>, <strong>A11y</strong>, or <strong>History</strong></li>
+    <li>Click <strong>Export</strong> to download results as <strong>Text (.txt)</strong>, <strong>JSON (.json)</strong>, or <strong>CSV (.csv)</strong>, or <strong>Clear</strong> to reset</li>
+  </ol>
+
+  <h3>Overview dashboard</h3>
+  <p>After a scan, the Overview tab shows:</p>
+  <ul>
+    <li><strong>Overall grade</strong> — A through F with a score out of 100 (pinned at the top while detailed results scroll below)</li>
+    <li><strong>Perf / Security / A11y score chips</strong> — click any chip to jump to that sub-tab (shown as full <em>Performance</em> / <em>Accessibility</em> labels in Workspace)</li>
+    <li><strong>Core Web Vitals</strong> — LCP, CLS, FCP, TTFB with pass/fail indicators</li>
+    <li><strong>Issue summary chips</strong> — broken links count, broken images, spelling errors, accessibility issues, security issues</li>
+    <li><strong>✨ Local AI Summary</strong> — when supported by the browser, generates a streaming local summary in a dedicated panel with a close button (cancels in-progress generation)</li>
+  </ul>
+  <figure class="help-shot">
+    <img src="assets/help/page-audit-overview.webp" alt="QAKit Page Audit Overview dashboard showing Local AI Summary, overall grade A, Performance, Security, and Accessibility scores, Core Web Vitals, issue chips, and inconclusive links" width="1156" height="870" loading="lazy" decoding="async">
+    <figcaption>Page Audit Overview in Workspace with Local AI Summary, category grades, Core Web Vitals, and issue chips.</figcaption>
+  </figure>
+
+  <h3>Sub-tabs</h3>
+  <table>
+    <tr><th>Tab</th><th>What it checks</th></tr>
+    <tr><td><strong>Overview</strong></td><td>Score dashboard, Core Web Vitals, issue summary</td></tr>
+    <tr><td><strong>Perf</strong></td><td>LCP, CLS, FCP, TTFB, page weight, number of requests, render-blocking resources</td></tr>
+    <tr><td><strong>Security</strong></td><td>Missing security headers (HSTS, CSP, X-Frame-Options, etc.), mixed content, insecure cookies, weak CORS policy</td></tr>
+    <tr><td><strong>A11y</strong></td><td>Estimated contrast issues, missing alt text, unlabelled form fields, missing landmarks, ARIA errors, heading hierarchy</td></tr>
+    <tr><td><strong>History</strong></td><td>Saved past audit runs for comparing grades and issue counts across scans</td></tr>
+  </table>
+  <p>Accessibility checks are a starting point, not a compliance assessment. Contrast estimates sample up to 100 text elements and may not reflect the actual background. Links blocked by authentication, rate limiting, or network errors are shown as inconclusive rather than broken.</p>
+
+  <h3>Grading scale</h3>
+  <table>
+    <tr><th>Grade</th><th>Score</th><th>Meaning</th></tr>
+    <tr><td><span class="badge">A</span></td><td>90–100</td><td>Excellent — meets best practices</td></tr>
+    <tr><td><span class="badge">B</span></td><td>75–89</td><td>Good — minor issues</td></tr>
+    <tr><td><span class="badge" class="badge badge-amber">C</span></td><td>60–74</td><td>Fair — noticeable issues</td></tr>
+    <tr><td><span class="badge badge-amber">D</span></td><td>45–59</td><td>Poor — significant problems</td></tr>
+    <tr><td><span class="badge badge-red">F</span></td><td>0–44</td><td>Failing — critical issues</td></tr>
+  </table>
+
+  <h3>Persistence and the last-scan banner</h3>
+  <p>Audit results are saved automatically after every scan. The next time you open the Page Audit panel, you'll see a <strong>rich summary banner</strong> showing the last run's grade, scores, issue chips, and Core Web Vitals — regardless of whether you're on the same URL or a different one.</p>
+  <ul>
+    <li>Click <strong>"View full results →"</strong> to load the full detailed results from that scan</li>
+    <li>Click <strong>×</strong> to dismiss the banner</li>
+    <li>Click <strong>▶ Run</strong> to run a fresh scan on the current page</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ SESSION -->
+<div class="section" id="session">
+  <h2><span class="h2-icon" data-tone="amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> Session &amp; Environment</h2>
+  <p class="h2-sub">Environment markers, cookies, local storage, and console errors</p>
+
+  <!-- Environment Marker -->
+  <h3><span class="h3-icon" data-tone="orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>Environment Marker</h3>
+  <p>Display a persistent visual badge on the page so everyone looking at a screen share or screenshot can instantly see which environment they're viewing. Ships with four default presets (<strong>STAGING</strong>, <strong>UAT</strong>, <strong>DEV</strong>, and <strong>PRODUCTION</strong> — disabled by default).</p>
+  <figure class="help-shot">
+    <img src="assets/help/env-marker.webp" alt="QAKit Environment Marker panel showing STAGING expanded with Name, URL patterns, Variant, Position, Size, Color, and Opacity controls, plus UAT, DEV, and PRODUCTION rows" width="1140" height="620" loading="lazy" decoding="async">
+    <figcaption>Environment Marker panel with STAGING expanded, showing variant, position, size, colour, opacity slider, and URL pattern rules.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Open <strong>Env Marker</strong> from Home (or <strong>Environment Marker</strong> in Workspace).</li>
+    <li>Click a row to expand its editor, or click <strong>+ Add Environment</strong> to create a new rule.</li>
+    <li>Enter a unique <strong>Name</strong> and one or more comma-separated <strong>URL patterns</strong> (hosts, wildcards like <code>*.staging.example.com</code>, or <code>regex:</code>).</li>
+    <li>Choose <strong>Variant</strong> (<code>bar</code>, <code>pill</code>, or <code>ribbon</code>), <strong>Position</strong> (top/bottom for bars; corners for pills/ribbons), <strong>Size</strong> (<code>auto</code>, <code>small</code>, or <code>large</code>), <strong>Color</strong>, and <strong>Opacity</strong> (<code>20%–100%</code>).</li>
+    <li>Toggle the checkbox on to activate immediately on matching tabs; drag the grip handle (<strong>⠿</strong>) to reorder rules or click <strong>Reset</strong> to restore defaults.</li>
+  </ol>
+  <ul>
+    <li><strong>Validation &amp; confirmations:</strong> blank or duplicate names and blank patterns are flagged inline, and deleting or resetting asks for confirmation first</li>
+    <li><strong>Hide temporarily:</strong> double-click the marker on the page to hide it for the current page load</li>
+  </ul>
+
+  <!-- Cookie Manager -->
+  <h3><span class="h3-icon" data-tone="amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5h.01"/><path d="M16 15.5h.01"/><path d="M12 12h.01"/><path d="M11 17h.01"/></svg></span>Cookie Manager</h3>
+  <p>View, filter, search, add, edit, export, and delete cookies for the current domain.</p>
+  <ul>
+    <li>Lists all cookies for the current URL with name, value, domain, path, expiry, and flags (Secure, HttpOnly, SameSite)</li>
+    <li><strong>Filter chips</strong> — quickly slice by <strong>All</strong>, <strong>Session</strong>, <strong>Persistent</strong>, <strong>Secure</strong>, or <strong>HttpOnly</strong></li>
+    <li><strong>Search</strong> — filter by cookie name, value, or domain</li>
+    <li><strong>⊞ Expand / ⊟ Collapse</strong> — toggle all cookie rows expanded or collapsed, or click any row to inspect attributes</li>
+    <li><strong>+ Add / Edit / Delete</strong> — add new cookies, edit values/domains/paths, or delete individual cookies</li>
+    <li><strong>Copy JSON / Clear All / ↻ Refresh</strong> — export all visible cookies as JSON, clear cookies for the site, or reload the list</li>
+  </ul>
+  <figure class="help-shot">
+    <img src="assets/help/cookie-manager.webp" alt="QAKit Cookie Manager showing filter chips, search bar, Expand, Add, Refresh, Copy JSON, Clear All, and an expanded cookie row with domain, path, expiry, sameSite, and flags" width="1121" height="747" loading="lazy" decoding="async">
+    <figcaption>Cookie Manager in Workspace with filter chips, search, inline actions, and expanded cookie attributes.</figcaption>
+  </figure>
+
+  <!-- Storage -->
+  <h3><span class="h3-icon" data-tone="violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3z"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span>Storage</h3>
+  <p>Browse and manage <code>localStorage</code> and <code>sessionStorage</code> keys for the current origin.</p>
+  <ul>
+    <li><strong>Local Storage / Session Storage</strong> — switch between the two stores with the tabs at the top of the panel, or jump directly to <strong>Local Storage</strong> / <strong>Session Storage</strong> in the Workspace sidebar</li>
+    <li>Choose a store, click <strong>+ Add</strong>, enter a key and value, then click <strong>Save</strong></li>
+    <li>Lists all keys with truncated values — click any row to expand, format JSON values inline, or copy the raw value</li>
+    <li><strong>⊞ Expand all / ⊟ Collapse all</strong> — single toggle button cycles between expanded and collapsed state</li>
+    <li><strong>🔍 Search</strong> — filter by key name or value</li>
+    <li>Click the <strong>Edit</strong> button on any row to modify its value inline</li>
+    <li>Click the <strong>Delete</strong> button to remove a key, or <strong>Clear All</strong> (with confirmation) to empty the store</li>
+    <li>Click <strong>↻ Refresh</strong> to reload</li>
+    <li>Long values are truncated in the collapsed view — expand to see the full content</li>
+    <li>Configure which keys to track for each store in Settings → Local Storage Keys / Session Storage Keys (leave blank to show all)</li>
+  </ul>
+  <figure class="help-shot">
+    <img src="assets/help/local-storage.webp" alt="QAKit Local Storage panel showing origin badge, key search, Expand all, JSON view, Clear, Add controls, and an expanded entry with Edit Value" width="1140" height="508" loading="lazy" decoding="async">
+    <figcaption>Local Storage in Workspace with search, Expand all, JSON formatting, inline editing, and per-key actions.</figcaption>
+  </figure>
+
+  <!-- Console Errors -->
+  <h3><span class="h3-icon" data-tone="rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span>Console Errors</h3>
+  <p>Capture JavaScript errors and console warnings from the page's execution context filtered by configured URL path prefixes.</p>
+  <figure class="help-shot">
+    <img src="assets/help/console-errors.webp" alt="QAKit Console Errors panel showing configured Paths pill, Refresh and Clear buttons, filter input, All / Errors / Warnings severity pills, and captured console.error and console.warn entries with one expanded" width="1140" height="620" loading="lazy" decoding="async">
+    <figcaption>Console Errors in Workspace showing active script path filters, severity pills, and an expanded error entry with Copy details.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Open <strong>Console</strong> from Home or the Workspace sidebar (in Workspace, select a target tab).</li>
+    <li>Check the <strong>Paths</strong> pill in the header (default: <code>/scripts/,/blocks/</code>). Update or clear it under <strong>Settings → Console Error Paths</strong> to capture all script paths.</li>
+    <li>Switch between <strong>All</strong>, <strong>Errors</strong>, and <strong>Warnings</strong> pills, or type a message/path in the filter box.</li>
+    <li>Click <strong>Expand</strong> on any entry to view the full message and click <strong>Copy details</strong>. Open <strong>DevTools (F12) → Console</strong> to inspect the live browser stack trace.</li>
+    <li>Use <strong>Refresh</strong> to reload captured entries or <strong>Clear</strong> to reset the list.</li>
+  </ol>
+  <div class="tip">Console capture uses a MAIN-world injected script to intercept errors from page scripts — not just the extension context. The Home tile also displays the current error count.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ UTILITIES -->
+<div class="section" id="utilities">
+  <h2><span class="h2-icon" data-tone="orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span> Utilities</h2>
+  <p class="h2-sub">Time, encoding, geolocation override, and page metadata</p>
+
+  <!-- Time -->
+  <h3><span class="h3-icon" data-tone="orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/></svg></span>Time &amp; Epoch</h3>
+  <p>Two views (accessible as sub-tabs in the popup or top-level <strong>World Clock</strong> and <strong>Epoch &amp; Timezone</strong> links in the Workspace sidebar):</p>
+  <h4>World Clock (default)</h4>
+  <ul>
+    <li>Shows your local time alongside a live copyable Unix epoch button</li>
+    <li>Lists <strong>45+ global cities</strong> with country flags, UTC offsets, and business-hours indicators (green dot = business hours)</li>
+    <li>Filter cities or timezones in the search box, click the <strong>★ star</strong> to pin/unpin cities, and click the copy icon to copy a city's formatted time</li>
+  </ul>
+  <figure class="help-shot">
+    <img src="assets/help/world-clock.webp" alt="QAKit World Clock showing local time with copyable live Unix epoch button, city search filter, pinned cities (Sydney, Tokyo, London, New York, UTC), and global city cards with flags and business-hours dots" width="1130" height="640" loading="lazy" decoding="async">
+    <figcaption>World Clock in Workspace with live Unix epoch copy button, pinned cities, flags, and business-hours indicators.</figcaption>
+  </figure>
+  <h4>Epoch &amp; Timezone</h4>
+  <ul>
+    <li><strong>Unix timestamp converter</strong> — paste any epoch value to see its human-readable date/time in UTC and local time</li>
+    <li><strong>Date to epoch</strong> — enter a date and time to get the epoch value</li>
+    <li><strong>Timezone converter</strong> — convert a time between any two timezones</li>
+    <li>Formats: ISO 8601, RFC 2822, relative time ("3 days ago")</li>
+  </ul>
+  <figure class="help-shot">
+    <img src="assets/help/epoch-timezone.webp" alt="QAKit Epoch &amp; Timezone tool showing Unix epoch to human date conversion, human date to Unix epoch conversion, and IANA timezone converter" width="1131" height="750" loading="lazy" decoding="async">
+    <figcaption>Epoch &amp; Timezone in Workspace with Unix epoch conversion and the IANA timezone converter.</figcaption>
+  </figure>
+
+  <!-- Encode & Decode -->
+  <h3><span class="h3-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg></span>Encode &amp; Decode</h3>
+  <p>Offline encoding, escaping, JWT, and hashing utilities — all processed 100% locally in your browser. Click <strong>Open in Workspace</strong> from the popup for the full <strong>6-tab Encoder / Decoder Workbench</strong> (with auto-detection and a dedicated light/dark toggle; existing popup input is not transferred).</p>
+  <figure class="help-shot">
+    <img src="assets/help/encoder-decoder.webp" alt="QAKit Encoder / Decoder Workbench showing the 6 utility tabs (JWT, URL, Base64, HTML / Escapes, Hex / Bin, Hash), Decode JWT with parsed Header, Payload, Signature, and expiry badge, and Encode JWT with +1h exp, Format, and optional HMAC signing" width="1220" height="740" loading="lazy" decoding="async">
+    <figcaption>Encoder / Decoder Workbench in Workspace (JWT tab shown) with live decoding, expiry checks, HMAC verification, and test-token encoding.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Workbench Tab</th><th>Capabilities</th></tr>
+    <tr><td><strong>JWT</strong></td><td><strong>Decode JWT</strong> (Live toggle, Sample, expiry status, Header/Payload/Signature JSON, optional HMAC-SHA256/384/512 verification) and <strong>Encode JWT</strong> (<code>+1h exp</code>, Format JSON, optional HMAC signing or <code>.UNSIGNED</code> test tokens)</td></tr>
+    <tr><td><strong>URL</strong></td><td><code>encodeURIComponent</code> (query values), <code>encodeURI</code> (full URLs), <strong>Decode</strong>, <strong>Swap</strong>, Live toggle, character/byte stats, and automatic <strong>URL &amp; Query Parameters Breakdown</strong> table</td></tr>
+    <tr><td><strong>Base64</strong></td><td>Standard RFC 4648 Base64, <strong>URL-safe Base64</strong> (<code>-</code>/<code>_</code>, no <code>=</code>), Decode, Swap, Live toggle, and inline preview for pasted <code>data:image/...;base64,</code> URIs</td></tr>
+    <tr><td><strong>HTML / Escapes</strong></td><td><strong>HTML Encode / Decode</strong> (named, decimal, hex entities), <strong>JSON Escape / Unescape</strong>, and Unicode <code>\uXXXX</code> Encode / Decode</td></tr>
+    <tr><td><strong>Hex / Bin</strong></td><td>UTF-8 <strong>Text ↔ Hex</strong> and <strong>Text ↔ 8-bit Binary</strong> with configurable delimiter (Space, None, or Colon)</td></tr>
+    <tr><td><strong>Hash</strong></td><td>Live <strong>SHA-1</strong>, <strong>SHA-256</strong>, <strong>SHA-384</strong>, <strong>SHA-512</strong>, and optional-secret <strong>HMAC-SHA256</strong> via the browser's built-in <code>crypto.subtle</code> API, with <strong>UPPERCASE</strong> toggle</td></tr>
+  </table>
+
+  <h3><span class="h3-icon" data-tone="rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.75 7-13a7 7 0 1 0-14 0c0 5.25 7 13 7 13z"/><path d="M12 9m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></span>Override Geolocation</h3>
+  <p>Spoof the browser's geolocation for a target tab using Chrome's Debugger API (<code>Emulation.setGeolocationOverride</code>) so location-aware sites see your chosen coordinates and accuracy.</p>
+  <figure class="help-shot">
+    <img src="assets/help/geolocation.webp" alt="QAKit Geolocation panel showing Spoofing active banner, quick city chips (Sydney, New York, London, Tokyo, Singapore, San Francisco), 40+ cities dropdown, Latitude, Longitude, and Accuracy inputs, Clear, and Apply Geolocation buttons" width="1120" height="600" loading="lazy" decoding="async">
+    <figcaption>Geolocation panel in Workspace with an active Sydney override, quick city chips, 40+ city presets, and custom coordinates.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Open <strong>Geolocation</strong> from Home or the Workspace sidebar (in Workspace, select the target web tab first).</li>
+    <li>Click one of the <strong>6 quick city chips</strong> (Sydney, New York, London, Tokyo, Singapore, San Francisco), pick from the <strong>40+ cities</strong> dropdown (53 global presets), or type custom <strong>Latitude</strong>, <strong>Longitude</strong>, and <strong>Accuracy (metres)</strong>.</li>
+    <li>Click <strong>Apply Geolocation</strong>. Chrome displays a brief debugger banner on the target tab while spoofing is attached.</li>
+    <li>Reload the target page if it caches geolocation data from initial load.</li>
+    <li>Click <strong>Clear</strong> (or dismiss Chrome's debugger banner) to restore your real location.</li>
+  </ol>
+  <div class="tip">The active override city is also shown on the Home tile hint. Dismissing Chrome's debugging banner automatically detaches the override and updates the status to <em>Debugger detached</em>.</div>
+
+  <!-- Metadata -->
+  <h3><span class="h3-icon" data-tone="amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/></svg></span>Page Metadata</h3>
+  <p>Scans the current page and extracts all SEO and social metadata. Opens immediately when tapped from the Home grid and auto-runs the scan, keeping the summary header fixed above the scrollable results.</p>
+  <ul>
+    <li><strong>Core SEO &amp; Validation:</strong> title, description, keywords, author, canonical URL, robots directive, viewport, charset, language, plus metadata validation checks and SERP/Open Graph previews</li>
+    <li><strong>Open Graph:</strong> all <code>og:*</code> properties including title, description, image, type, URL, site name</li>
+    <li><strong>Twitter Cards:</strong> all <code>twitter:*</code> properties</li>
+    <li><strong>JSON-LD:</strong> all structured data blocks with type and summary</li>
+    <li><strong>H1 tags:</strong> first five H1 elements on the page</li>
+    <li><strong>Page stats:</strong> total links, images, and external scripts</li>
+    <li><strong>All meta tags:</strong> complete list of every <code>&lt;meta&gt;</code> element</li>
+  </ul>
+  <p>Use the <strong>⎘ Copy</strong> button to copy all metadata as formatted text, or <strong>⬇ Export</strong> to download as a <code>.txt</code> or <code>.json</code> file.</p>
+  <figure class="help-shot">
+    <img src="assets/help/page-metadata.webp" alt="QAKit Page Metadata showing Google Search and Open Graph previews, page stats, Metadata Health warnings, Core SEO, and Open Graph tags" width="1133" height="923" loading="lazy" decoding="async">
+    <figcaption>Page Metadata in Workspace with SERP &amp; Open Graph previews, health warnings, and tag tables.</figcaption>
+  </figure>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ TOOLS -->
+<div class="section" id="tools">
+  <h2><span class="h2-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span> Developer Tools</h2>
+  <p class="h2-sub">JSON Viewer and Text Compare — open in QAKit Workspace for full-width editing</p>
+
+  <!-- JSON Viewer -->
+  <h3><span class="h3-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span>JSON Viewer</h3>
+  <p>A standalone JSON editor and tree explorer. Opens directly inside <strong>QAKit Workspace</strong> from Home for full-screen editing.</p>
+
+  <h4>Data tab</h4>
+  <ul>
+    <li><strong>📋 Paste</strong> — paste from clipboard; auto-formats valid JSON</li>
+    <li><strong>Format / Edit raw / Minify</strong> — switch between 2-space syntax-highlighted JSON, raw editing, or a minified single line</li>
+    <li><strong>Sort keys</strong> — alphabetically sort all object keys recursively</li>
+    <li><strong>Escape / Unescape</strong> — convert between raw and JSON-string representation</li>
+    <li><strong>Find (Ctrl+F)</strong> — search text in the Data editor with match count, <strong>Aa</strong> match-case toggle, and <strong>↑ / ↓</strong> navigation</li>
+    <li><strong>⎘ Copy</strong> — copy current content to clipboard</li>
+    <li><strong>⬇ Download</strong> — save as <code>.json</code> file</li>
+    <li><strong>Clear</strong> — reset the editor</li>
+    <li>Status pill shows validation state; valid JSON is syntax-highlighted live</li>
+    <li>Typing in the Data tab live-syncs to Tree View</li>
+  </ul>
+  <figure class="help-shot">
+    <img src="assets/help/json-viewer-data.webp" alt="QAKit JSON Viewer Data tab showing syntax-highlighted JSON, formatting toolbar, Find bar, and validation status badge" width="1639" height="847" loading="lazy" decoding="async">
+    <figcaption>JSON Viewer Data tab with syntax highlighting, format/minify/sort toolbar, Find (Ctrl+F), and validation status.</figcaption>
+  </figure>
+
+  <h4>Tree View tab</h4>
+  <figure class="help-shot">
+    <img src="assets/help/json-viewer-tree.webp" alt="QAKit JSON Viewer Tree View tab showing Collapse all, Sort keys, Copy, Download, search box with match arrows, node count badge, breadcrumb path, expandable JSON tree with selected order node, and right-hand Name/Value detail pane with copy buttons" width="1220" height="700" loading="lazy" decoding="async">
+    <figcaption>JSON Viewer Tree View with breadcrumb navigation, expandable colour-coded nodes, search, and the Name/Value detail pane.</figcaption>
+  </figure>
+  <ul>
+    <li>Collapsible tree with <strong>[+] / [−]</strong> toggle boxes for every object and array, plus a live breadcrumb path bar (e.g. <code>$ › order</code>)</li>
+    <li>Colour-coded by type: <span style="color:#8b3a3a">■</span> keys, <span style="color:#0a6e51">■</span> strings, <span style="color:#185fa5">■</span> numbers, <span style="color:#6b21a8">■</span> booleans, <span style="color:#888">■</span> null</li>
+    <li><strong>Expand all / Collapse all</strong> — single context-aware button that toggles between expanding all nodes and collapsing back to root</li>
+    <li><strong>Sort keys / Copy / Download</strong> toolbar buttons</li>
+    <li><strong>Search box</strong> — filters matching keys/values; auto-expands ancestors of matches</li>
+    <li><strong>↑ / ↓ Next / Previous</strong> buttons to cycle through search matches</li>
+    <li>Status shows match count (e.g. <code>3/12 matches</code>)</li>
+    <li>Click any node to see its fields in the right detail pane, with an auto-sizing <strong>Name</strong> column and per-value copy buttons</li>
+    <li>Resizable splitter between the tree and detail pane</li>
+  </ul>
+
+  <!-- Text Compare -->
+  <h3><span class="h3-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></span>Text Compare</h3>
+  <p>A side-by-side text diff tool. Opens directly inside <strong>QAKit Workspace</strong> from Home. Both panes are always editable — paste text into either side and the diff highlights update live.</p>
+  <figure class="help-shot">
+    <img src="assets/help/text-compare.webp" alt="QAKit Text Compare showing Original and Revised panes with red/green line diffs, word-level highlights, gutter copy arrows, VS Code-style minimap on the right, Find bar, stats badge, and bottom Changes jump strip" width="1220" height="680" loading="lazy" decoding="async">
+    <figcaption>Text Compare with live diff highlighting, word-level diffs, gutter copy arrows, minimap, Find bar, and bottom Changes jump strip.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Open <strong>Text Compare</strong> from Home or the Workspace sidebar (or select text on a page → right-click → <strong>QAKit</strong>).</li>
+    <li>Paste original text into the left pane and revised text into the right pane — diffs highlight automatically after 300 ms while <strong>Live</strong> is checked.</li>
+    <li>Use <strong>↑ Prev / ↓ Next</strong>, click ticks on the right-edge <strong>minimap</strong>, or click tags in the bottom <strong>Changes</strong> jump strip to navigate diffs.</li>
+    <li>Use the gutter <strong>→ / ←</strong> arrows to merge individual lines across panes (hold <kbd>Shift</kbd> to multi-select and copy together).</li>
+  </ol>
+
+  <h4>Live diff</h4>
+  <ul>
+    <li>Live mode (on by default) — diff updates automatically 300ms after you stop typing or pasting</li>
+    <li>Uncheck <strong>Live</strong> to only compute the diff when you click <strong>▶ Compare</strong></li>
+    <li>Both panes always remain editable — the diff is shown as a colour overlay on top of the text</li>
+  </ul>
+
+  <h4>Diff highlighting</h4>
+  <ul>
+    <li><strong>Red background</strong> — lines removed from the original (left pane)</li>
+    <li><strong>Green background</strong> — lines added in the revised version (right pane)</li>
+    <li><strong>Word highlight</strong> — within changed lines, specific added/removed words are highlighted in deeper red/green</li>
+  </ul>
+
+  <h4>Copy actions</h4>
+  <ul>
+    <li><strong>→ Copy to right</strong> button — appears on each changed/removed line in the left pane; copies that line to the right pane</li>
+    <li><strong>← Copy to left</strong> button — appears on each added/changed line in the right pane; copies that line to the left pane</li>
+    <li><strong>Shift+click</strong> multiple copy buttons to select several lines, then use the floating bar to <strong>→ Copy all to right</strong> or <strong>← Copy all to left</strong></li>
+  </ul>
+
+  <h4>Minimap</h4>
+  <ul>
+    <li>The right edge of the compare view shows a VS Code-style minimap column</li>
+    <li>Green ticks = added lines, Red ticks = removed lines, Amber ticks = changed lines</li>
+    <li>A viewport rectangle shows your current scroll position</li>
+    <li>Click any tick to jump to that change</li>
+  </ul>
+
+  <h4>Find / Search</h4>
+  <ul>
+    <li>Use the header search box (or press <kbd>Ctrl+F</kbd> / <kbd>⌘F</kbd>) to find any word or text across both panes</li>
+    <li>Toggle <strong>Aa</strong> for case-sensitive matching and use <strong>↑ / ↓</strong> (or <kbd>Shift+Enter</kbd> / <kbd>Enter</kbd>) to jump between matches</li>
+  </ul>
+
+  <h4>Toolbar options</h4>
+  <table>
+    <tr><th>Option</th><th>Effect</th></tr>
+    <tr><td>Ignore whitespace</td><td>Treats lines differing only in whitespace as equal</td></tr>
+    <tr><td>Ignore case</td><td>Case-insensitive comparison</td></tr>
+    <tr><td>Word highlight</td><td>Highlights word-level differences within changed lines</td></tr>
+    <tr><td>Word wrap</td><td>Wraps long lines inside both panes without horizontal scrolling</td></tr>
+    <tr><td>↑ Prev / ↓ Next</td><td>Jumps to the previous or next diff change and moves your cursor to that line</td></tr>
+    <tr><td>⇄ Swap</td><td>Swaps left and right pane contents</td></tr>
+    <tr><td>Clear</td><td>Empties both panes</td></tr>
+  </table>
+
+  <h4>Jump strip</h4>
+  <p>Below the comparison area, a row of labelled change tags (e.g. <code>+R:3 −L:7 ~L:12</code>) lets you jump directly to any specific change. Click any tag to scroll both panes to that change with a flash highlight.</p>
+
+  <div class="tip">Both panes scroll in synchrony — scrolling either pane moves the other to the same line level, keeping the two sides aligned.</div>
+  <div class="tip">The workspace is auto-saved. Your pane contents, split ratio, and options are restored the next time you open Text Compare.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ SETTINGS -->
+<div class="section" id="settings">
+  <h2><span class="h2-icon" data-tone="slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Settings</h2>
+  <p class="h2-sub">Configure QAKit for your team and workflow across 5 sections: General, Inspector, Analytics, Storage &amp; Console, and Data &amp; Shortcuts</p>
+  <figure class="help-shot">
+    <img src="assets/help/settings.webp" alt="QAKit Settings panel in Workspace showing section jump-nav pills, Theme Light/Dark toggle, Allowed Domains with live preview, Test Locator Attribute, Locator Output Style, Analytics Providers with All/None links, DOM Events grouped into Default and Opt-in, Storage &amp; Console keys, and Save Settings button" width="1150" height="820" loading="lazy" decoding="async">
+    <figcaption>Settings in Workspace with jump-navigation pills, instant theme toggle, analytics provider controls, and live pattern previews.</figcaption>
+  </figure>
+
+  <div class="feat-grid">
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span> Appearance</div>
+      <p>Toggle between <strong>☀ Light mode</strong> and <strong>🌙 Dark mode</strong> with a single button. The theme applies immediately and is saved automatically.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> Allowed Domains</div>
+      <p>Comma-separated URL patterns that QAKit activates on. Use <code>*</code> as a wildcard. Leave blank for all domains. Example: <code>*.myapp.com, *.staging.myapp.com</code></p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span> Analytics Providers</div>
+      <p>Choose which analytics platforms to monitor with quick toggle controls. Toggle GTM, GA4, DDL, Adobe, Adobe DataLayer, Tealium, Meta Pixel, Floodlight, and Segment individually.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg></span> Analytics DOM Events</div>
+      <p>Choose which browser/DOM event categories to capture in Analytics: <strong>Clicks (incl. WAE)</strong>, <strong>Navigation</strong>, <strong>Errors</strong>, and <strong>Session start</strong> (on by default), plus <strong>Keypress</strong>, <strong>Scroll</strong>, and <strong>Visibility change</strong> (off by default to reduce noise).</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M21 21l-4.35-4.35"/></svg></span> Test Locator Attribute</div>
+      <p>The attribute name used for test IDs on your application (e.g. <code>data-testid</code>, <code>data-qa</code>). The Element Inspector highlights this attribute in its output.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="cyan" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg></span> Locator Output Style</div>
+      <p>Default output format for copied locators and the inspector badge: <strong>CSS Selector</strong>, <strong>XPath</strong>, <strong>Playwright</strong>, or <strong>Cypress</strong>.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3z"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span> Local Storage Keys</div>
+      <p>Comma-separated key names to track. Leave blank to show all keys. Useful if your application has many LS keys and you only care about a specific subset.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3z"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span> Session Storage Keys</div>
+      <p>Comma-separated key names to track in the Session Storage tab. Leave blank to show all keys.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5h.01"/><path d="M16 15.5h.01"/><path d="M12 12h.01"/><path d="M11 17h.01"/></svg></span> Cookie Filter</div>
+      <p>Comma-separated cookie names to show in the Cookie Manager. Leave blank to show all cookies.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="card-icon" data-tone="rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span> Console Error Paths</div>
+      <p>Comma-separated URL path prefixes. Console errors from scripts at these paths are captured. Default: <code>/scripts/,/blocks/</code>. Leave blank to capture errors from all paths; updates apply immediately.</p>
+    </div>
+  </div>
+
+  <h3>Live Previews &amp; Navigation</h3>
+  <p>Allowed Domains, Local Storage Keys, Session Storage Keys, and Cookie Filter display live previews as you type. Settings also tracks unsaved changes and provides section scroll navigation.</p>
+
+  <h3>Save and Reset</h3>
+  <ul>
+    <li><strong>Theme</strong> applies immediately when toggled (no need to click Save)</li>
+    <li>Click <strong>Save Settings</strong> to persist all other changes and re-apply analytics/console filters immediately to the active target tab</li>
+    <li>Click <strong>↺ Reset</strong> (two-click confirmation) to restore all settings to QAKit defaults</li>
+    <li>Settings are stored in <code>chrome.storage.local</code> — they persist between browser sessions but remain local to your browser</li>
+  </ul>
+
+  <h3>Export / Import</h3>
+  <ul>
+    <li><strong>Export JSON</strong> — download your configuration as a <code>.json</code> file for backup or sharing with teammates</li>
+    <li><strong>Import JSON</strong> — load a previously exported settings file</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ SHORTCUTS -->
+<div class="section" id="shortcuts">
+  <h2><span class="h2-icon" data-tone="slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M7 16h10"/></svg></span> Keyboard Shortcuts</h2>
+  <p class="h2-sub">Shortcuts work when the browser is focused on the page</p>
+
+  <table>
+    <tr><th>Action</th><th>Mac</th><th>Windows / Linux</th></tr>
+    <tr><td>Element Inspector</td><td><kbd>⌘⇧Q</kbd></td><td><kbd>Ctrl⇧Q</kbd></td></tr>
+    <tr><td>Spacing Inspector</td><td><kbd>⌘⇧Y</kbd></td><td><kbd>Ctrl⇧Y</kbd></td></tr>
+    <tr><td>Region Screenshot</td><td><kbd>⌘⇧Z</kbd></td><td><kbd>Ctrl⇧Z</kbd></td></tr>
+    <tr><td>Full Page Screenshot</td><td><kbd>⌘⇧F</kbd></td><td><kbd>Ctrl⇧F</kbd></td></tr>
+  </table>
+  <div class="tip">All four shortcuts are active immediately after install — no configuration needed. You can reassign them at <code>chrome://extensions/shortcuts</code> if there are conflicts with other extensions.</div>
+
+  <div class="tip">Shortcuts trigger the tool directly on the page without opening the QAKit popup. The result (screenshot) is delivered via a toast notification so you can continue working uninterrupted.</div>
+
+  <h3>In-Tool &amp; Workspace Shortcuts</h3>
+  <table>
+    <tr><th>Context</th><th>Shortcut</th><th>Action</th></tr>
+    <tr><td>Spacing Inspector</td><td><kbd>P</kbd></td><td>Pin / unpin the spacing overlay</td></tr>
+    <tr><td>Spacing Inspector</td><td><kbd>A</kbd></td><td>Toggle all visible page gaps on screen</td></tr>
+    <tr><td>Spacing Inspector</td><td>Hold <kbd>Alt</kbd></td><td>Measure distance between two elements</td></tr>
+    <tr><td>Ruler</td><td><kbd>Esc</kbd></td><td>Clear all locked measurement lines and exit</td></tr>
+    <tr><td>Markup Editor</td><td><kbd>V</kbd> <kbd>P</kbd> <kbd>R</kbd> <kbd>A</kbd> <kbd>H</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>T</kbd> <kbd>C</kbd></td><td>Switch between Select, Pen, Rect, Arrow, Highlight, Blur, Number, Text, and Crop tools</td></tr>
+    <tr><td>Markup Editor</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> / <kbd>Ctrl+S</kbd></td><td>Undo, Redo, and Save PNG</td></tr>
+    <tr><td>QAKit Workspace &amp; User Guide</td><td><kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd></td><td>Focus the sidebar tool search or User Guide search</td></tr>
+    <tr><td>JSON Viewer &amp; Text Compare</td><td><kbd>Ctrl+F</kbd> / <kbd>⌘F</kbd></td><td>Focus the Find / Search box</td></tr>
+  </table>
+</div>
+
+
+    </div><!-- .content -->
+    </div><!-- .content-scroll -->
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html">
+            <img src="assets/icon48.png" alt="" width="24" height="24">
+            <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+            <span class="version-pill">v2.2.0</span>
+          </a>
+          <p>All-in-one, privacy-first browser toolkit for QA engineers and web developers. Zero telemetry, no accounts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="index.html#demo">Promo Video</a></li>
+            <li><a href="index.html#screenshots">Screenshots</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="help.html">User Guide</a></li>
+            <li><a href="help.html#rules">Network Rules Docs</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="faq.html">FAQ &amp; Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Links</h3>
+          <ul>
+            <li><a href="privacypolicy.html">Privacy Policy</a></li>
+            <li><a href="https://github.com/premnepak/qakit" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">Report an Issue</a></li>
+            <li><a href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Built by Prem Nepak for the QA &amp; developer community.</span>
+        <span>Zero telemetry &middot; Manifest V3 &middot; Chrome &amp; Edge</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script src="help.js" defer></script>
+</body>
+</html>

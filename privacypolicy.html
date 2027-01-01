@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <script>
+  <script blocking="render">
     try {
       const s = localStorage.getItem('color-scheme');
       if (s === 'light' || s === 'dark') {
@@ -13,9 +13,9 @@
     } catch {}
   </script>
 
-  <title>QAKit v2.1.1 — Privacy Policy</title>
-  <meta name="description" content="Privacy Policy for the QAKit browser extension (v2.1.1). Zero telemetry, no accounts, and all built-in tool data stays on your device.">
-  <meta property="og:title" content="QAKit v2.1.1 — Privacy Policy">
+  <title>QAKit v2.2.0 — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for the QAKit browser extension (v2.2.0). Zero telemetry, no accounts, and all built-in tool data stays on your device.">
+  <meta property="og:title" content="QAKit v2.2.0 — Privacy Policy">
   <meta property="og:description" content="How QAKit accesses, stores, and protects data locally in your browser. Zero telemetry, zero accounts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://premnepak.github.io/qakitextension/privacypolicy.html">
@@ -23,6 +23,7 @@
   <link rel="icon" type="image/png" href="assets/icon48.png">
   <link rel="apple-touch-icon" href="assets/icon128.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="expect" href="#top" blocking="render">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -33,7 +34,7 @@
       <a class="site-logo" href="index.html" aria-label="QAKit Home">
         <img src="assets/icon48.png" alt="" width="30" height="30">
         <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
-        <span class="version-pill">v2.1.1</span>
+        <span class="version-pill">v2.2.0</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -51,10 +52,11 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="index.html#features">Features</a></li>
-          <li><a href="index.html#shortcuts">Shortcuts</a></li>
-          <li><a href="index.html#install">Install</a></li>
-          <li><a href="privacypolicy.html" aria-current="page">Privacy Policy</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="help.html">User Guide</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+          <li><a href="privacypolicy.html" aria-current="page">Privacy</a></li>
+          <li><a href="faq.html">FAQ</a></li>
           <li class="nav-cta-item">
             <a href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Add to Chrome</a>
           </li>
@@ -77,12 +79,18 @@
   </header>
 
   <!-- ═══ Policy Hero ═══ -->
-  <section class="policy-hero">
+  <section class="policy-hero" id="top">
     <div class="container">
       <div class="policy-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Privacy Policy</span>
+        </nav>
+
         <div class="hero-badge">
           <span class="hero-badge-dot" aria-hidden="true"></span>
-          <span>QAKit Browser Extension &middot; Version 2.1.1 &middot; Last updated: December 2026</span>
+          <span>QAKit Browser Extension &middot; Version 2.2.0 &middot; Last updated: January 2027</span>
         </div>
 
         <h1>
@@ -119,7 +127,7 @@
         </div>
         <div>
           <h2 id="summaryHeading">Privacy summary</h2>
-          <p><strong>QAKit does not collect or sell personal data.</strong> Its built-in inspection and capture tools keep their data on your device. The extension has no analytics, telemetry, remote logging, or user accounts. If you enable an <em>Insert Scripts</em> rule using your own code or source URL, that code runs on matching pages and may access or transmit page data; only use code and URLs you trust.</p>
+          <p><strong>QAKit does not collect or sell personal data.</strong> Its built-in inspection and capture tools keep their data on your device. The extension has no analytics, telemetry, remote logging, or user accounts. If you enable an <em>Insert Scripts</em> or <em>Dynamic JS</em> rule using your own code or source URL, that code runs on matching pages and may access or transmit page data; only use code and URLs you trust.</p>
         </div>
       </section>
 
@@ -136,7 +144,7 @@
           </div>
           <h2 id="overviewHeading">Overview</h2>
         </div>
-        <p>QAKit is a developer and QA toolkit that runs inside your browser. It provides on-demand inspection, capture, and debugging features for web pages you choose to test. This policy applies to QAKit v2.1.1 distributed on the <a class="inline-link" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Chrome Web Store</a> and <a class="inline-link" href="https://microsoftedge.microsoft.com/addons/detail/qakit/gnfgejjjefphomeejgicmfeglhebcdmm" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>.</p>
+        <p>QAKit is a developer and QA toolkit that runs inside your browser. It provides on-demand inspection, capture, and debugging features for web pages you choose to test. This policy applies to QAKit v2.2.0 distributed on the <a class="inline-link" href="https://chromewebstore.google.com/detail/qakit/omdfgfgcganlejcokclgppgoaedhllbm" target="_blank" rel="noopener">Chrome Web Store</a> and <a class="inline-link" href="https://microsoftedge.microsoft.com/addons/detail/qakit/gnfgejjjefphomeejgicmfeglhebcdmm" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>.</p>
       </section>
 
       <!-- Data Accessed -->
@@ -162,17 +170,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Element Inspector / Spacing</strong></td><td>DOM elements, computed CSS, test attributes</td><td>To display element info on hover</td></tr>
-              <tr><td><strong>Page Audit</strong></td><td>Page HTML, links, images, CSS, performance metrics</td><td>To run quality checks (broken links, a11y, perf)</td></tr>
-              <tr><td><strong>Analytics</strong></td><td><code>dataLayer</code>, <code>adobeDataLayer</code>, <code>gtag</code>, Adobe, Tealium, Segment events</td><td>To display analytics events fired by the page</td></tr>
-              <tr><td><strong>Network Mock</strong></td><td>Outgoing HTTP requests on the active tab</td><td>To match request URLs against your mock rules</td></tr>
-              <tr><td><strong>Headers Modifier</strong></td><td>HTTP request and response headers</td><td>To inject / modify headers per your rules</td></tr>
-              <tr><td><strong>Cookie Manager</strong></td><td>Cookies for the current domain</td><td>To list, edit, and delete cookies</td></tr>
+              <tr><td><strong>Element Inspector / Spacing</strong></td><td>DOM elements, computed CSS, test attributes</td><td>To display element info, spacing, and locators on hover</td></tr>
+              <tr><td><strong>Page Audit</strong></td><td>Page HTML, links, images, CSS, performance metrics</td><td>To run quality checks (broken links, a11y, perf, security)</td></tr>
+              <tr><td><strong>Analytics</strong></td><td><code>dataLayer</code>, <code>adobeDataLayer</code>, <code>gtag</code>, Adobe, Tealium, Segment, Meta Pixel, Floodlight, and opt-in DOM events</td><td>To display analytics events fired by the page</td></tr>
+              <tr><td><strong>Network Rules &amp; Intercept Log</strong></td><td>Outgoing HTTP requests, headers, and REST/GraphQL payloads on matching tabs</td><td>To apply user-configured mocks, redirects, header edits, blocks, delays, and log matched rules locally</td></tr>
+              <tr><td><strong>Cookie Manager</strong></td><td>Cookies for the current domain</td><td>To list, add, edit, and delete cookies</td></tr>
               <tr><td><strong>Storage (Local &amp; Session)</strong></td><td><code>localStorage</code> and <code>sessionStorage</code> keys for the current origin</td><td>To browse, edit, format, and delete keys</td></tr>
               <tr><td><strong>Console Errors</strong></td><td>JavaScript errors from page scripts</td><td>To display errors in the QAKit console panel</td></tr>
-              <tr><td><strong>Screenshots</strong></td><td>Visible page area or full-page rendered content</td><td>To produce the screenshot you requested</td></tr>
+              <tr><td><strong>Screenshots &amp; Markup</strong></td><td>Visible page area or full-page rendered content</td><td>To produce the screenshot or annotated image you requested</td></tr>
               <tr><td><strong>Geolocation Override</strong></td><td>None (only writes a custom location)</td><td>To override the geolocation API for testing</td></tr>
-              <tr><td><strong>Page Metadata</strong></td><td>HTML <code>&lt;meta&gt;</code>, Open Graph, JSON-LD tags</td><td>To extract and display SEO metadata</td></tr>
+              <tr><td><strong>Page Metadata</strong></td><td>HTML <code>&lt;meta&gt;</code>, Open Graph, JSON-LD tags</td><td>To extract and preview SEO &amp; social metadata</td></tr>
             </tbody>
           </table>
         </div>
@@ -192,12 +199,13 @@
         </div>
         <p>All data accessed or generated by QAKit is stored <strong>only on your device</strong>, using one of the following local browser mechanisms:</p>
         <ul>
-          <li><strong><code>chrome.storage.local</code></strong> — your QAKit settings, mock rules, header rules, environment markers, page audit history, and analytics search filters.</li>
-          <li><strong>In-memory (page session)</strong> — captured analytics events, console errors, and screenshot data while editing.</li>
+          <li><strong><code>chrome.storage.local</code></strong> — your QAKit settings, Network Rules, mock files, environment markers, page audit history, and analytics search filters.</li>
+          <li><strong><code>IndexedDB</code> (<code>qakit_json_viewer_db</code>)</strong> — large JSON Viewer documents (over 500,000 characters) so they persist reliably without hitting extension storage quotas.</li>
+          <li><strong><code>chrome.storage.session</code> &amp; in-memory</strong> — captured analytics events, intercept log entries, console errors, and screenshot data while editing in Markup.</li>
           <li><strong>Your operating system clipboard</strong> — only when you explicitly copy a screenshot or text via QAKit.</li>
-          <li><strong>Your downloads folder</strong> — only when you explicitly save a screenshot or export data as a file.</li>
+          <li><strong>Your downloads folder</strong> — only when you explicitly save a screenshot or export data/rule packs as a file.</li>
         </ul>
-        <p><strong>QAKit&rsquo;s built-in inspection and capture tools do not transmit this data to remote servers.</strong> User-authored or URL-loaded <em>Insert Scripts</em> code is controlled by you and can access or transmit page data according to its own behavior.</p>
+        <p><strong>QAKit&rsquo;s built-in inspection and capture tools do not transmit this data to remote servers.</strong> User-authored or URL-loaded <em>Insert Scripts</em> / <em>Dynamic JS</em> code is controlled by you and can access or transmit page data according to its own behavior.</p>
       </section>
 
       <!-- Network Requests -->
@@ -242,15 +250,16 @@
             <tbody>
               <tr><td><code>activeTab</code></td><td>Reading content of the currently active tab when you open the popup</td></tr>
               <tr><td><code>scripting</code></td><td>Injecting inspection / capture scripts into the active tab</td></tr>
-              <tr><td><code>userScripts</code></td><td>Running user-configured Insert Scripts rules on matching pages, including loading explicitly chosen JavaScript/CSS source URLs</td></tr>
+              <tr><td><code>userScripts</code></td><td>Running user-configured Insert Scripts rules and Dynamic JS request/response transforms on matching pages</td></tr>
               <tr><td><code>storage</code></td><td>Saving your settings and rules to <code>chrome.storage.local</code></td></tr>
               <tr><td><code>tabs</code></td><td>Identifying the active tab and capturing its visible area for screenshots</td></tr>
-              <tr><td><code>cookies</code></td><td>Listing / editing / deleting cookies via Cookie Manager</td></tr>
-              <tr><td><code>debugger</code></td><td>Element / spacing inspection requires DevTools-level access for some metrics</td></tr>
+              <tr><td><code>cookies</code></td><td>Listing, adding, editing, and deleting cookies via Cookie Manager</td></tr>
+              <tr><td><code>debugger</code></td><td>Applying Geolocation Override via Chrome DevTools Protocol (<code>Emulation.setGeolocationOverride</code>)</td></tr>
               <tr><td><code>downloads</code></td><td>Saving captured screenshots and exported JSON, rule packs, or audit files to your downloads folder</td></tr>
-              <tr><td><code>declarativeNetRequest</code> / <code>declarativeNetRequestWithHostAccess</code></td><td>Implementing Network Mock and Headers Modifier rules</td></tr>
-              <tr><td><code>windows</code></td><td>Opening Workspace, JSON Viewer, Text Compare, Markup Editor, and Help in browser tabs</td></tr>
-              <tr><td><code>contextMenus</code></td><td>Adding QAKit shortcuts to the right-click menu</td></tr>
+              <tr><td><code>declarativeNetRequest</code> / <code>declarativeNetRequestWithHostAccess</code></td><td>Implementing Network Rules (redirect, replace, query params, headers, user-agent, block)</td></tr>
+              <tr><td><code>declarativeNetRequestFeedback</code></td><td>Attributing matched Declarative Net Request rules locally inside the Network Intercept Log</td></tr>
+              <tr><td><code>windows</code></td><td>Opening Workspace, Responsive Preview, JSON Viewer, Text Compare, Markup Editor, and Help</td></tr>
+              <tr><td><code>contextMenus</code></td><td>Adding QAKit shortcuts (Capture Element, JSON Viewer, Text Compare, etc.) to the right-click menu</td></tr>
               <tr><td><code>&lt;all_urls&gt;</code> host permission</td><td>So the above features work on whichever site you are testing — you control which sites in Settings &rarr; Allowed Domains</td></tr>
             </tbody>
           </table>
@@ -329,7 +338,7 @@
           <p>To remove all data QAKit has stored, you can:</p>
           <ol>
             <li>Open QAKit Settings and click <strong>Reset to Defaults</strong> to clear all settings, rules, and history.</li>
-            <li>Or remove the extension from <code>chrome://extensions/</code> or <code>edge://extensions/</code> — your browser automatically clears all extension storage on uninstall.</li>
+            <li>Or remove the extension from <code>chrome://extensions/</code> or <code>edge://extensions/</code> — your browser automatically clears all extension storage and IndexedDB data on uninstall.</li>
           </ol>
         </section>
 
@@ -361,7 +370,7 @@
             </div>
             <h2 id="changesHeading">Changes to this policy</h2>
           </div>
-          <p>If this policy changes, the updated version will be included with the next QAKit release. The date at the top of this page indicates when it was last revised. Substantive changes are noted in the QAKit <a class="inline-link" href="https://github.com/premnepak/qakit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
+          <p>If this policy changes, the updated version will be included with the next QAKit release. The date at the top of this page indicates when it was last revised. Substantive changes are noted in the <a class="inline-link" href="changelog.html">Changelog</a>.</p>
         </section>
 
         <section class="policy-card" aria-labelledby="contactHeading">
@@ -383,24 +392,43 @@
   <!-- ═══ Footer ═══ -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <a class="site-logo" href="index.html">
-          <img src="assets/icon48.png" alt="" width="24" height="24">
-          <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
-          <span class="version-pill">v2.1.1</span>
-        </a>
-
-        <div class="footer-links">
-          <a href="index.html">Home</a>
-          <a href="index.html#features">Features</a>
-          <a href="index.html#install">Install</a>
-          <a href="privacypolicy.html">Privacy Policy</a>
-          <a href="https://github.com/premnepak/qakit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
-          <a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">GitHub Issues</a>
-          <a href="mailto:qakit.extension@gmail.com">Contact</a>
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html">
+            <img src="assets/icon48.png" alt="" width="24" height="24">
+            <span><span class="logo-qa">QA</span><span class="logo-kit">Kit</span></span>
+            <span class="version-pill">v2.2.0</span>
+          </a>
+          <p>All-in-one, privacy-first browser toolkit for QA engineers and web developers. Zero telemetry, no accounts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="index.html#demo">Promo Video</a></li>
+            <li><a href="index.html#screenshots">Screenshots</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Documentation</h3>
+          <ul>
+            <li><a href="help.html">User Guide</a></li>
+            <li><a href="help.html#rules">Network Rules Docs</a></li>
+            <li><a href="changelog.html">Changelog</a></li>
+            <li><a href="faq.html">FAQ &amp; Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Links</h3>
+          <ul>
+            <li><a href="privacypolicy.html">Privacy Policy</a></li>
+            <li><a href="https://github.com/premnepak/qakit" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/premnepak/qakit/issues" target="_blank" rel="noopener">Report an Issue</a></li>
+            <li><a href="mailto:qakit.extension@gmail.com">qakit.extension@gmail.com</a></li>
+          </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <span>Built by Prem Nepak for the QA &amp; developer community.</span>
         <span>Zero telemetry &middot; Manifest V3 &middot; Chrome &amp; Edge</span>
